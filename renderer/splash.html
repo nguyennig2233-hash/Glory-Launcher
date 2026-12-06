@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Glory PvP Client</title>
+<style>
+  :root { --gold: #ffbe2e; --gold-hi: #ffd36b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b0d; color: #f1f1f3; font-family: "Segoe UI", system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-app-region: drag; }
+  body { display: grid; place-items: center; background: radial-gradient(420px 260px at 50% 0%, #2a2210 0%, #0b0b0d 70%); border: 1px solid rgba(255,190,46,.35); animation: in .45s ease-out both; }
+  body::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,190,46,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,190,46,.05) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%); -webkit-mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%); }
+  .box { position: relative; display: grid; justify-items: center; gap: 6px; width: 76%; }
+  .logo { width: 92px; height: 92px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 0 18px rgba(255,190,46,.55)); animation: float 2.4s ease-in-out infinite; }
+  h1 { margin: 6px 0 0; font-size: 22px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-hi); text-shadow: 0 0 18px rgba(255,190,46,.35); }
+  .sub { margin: 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #9a9aa3; }
+  .bar { position: relative; width: 100%; height: 6px; margin-top: 18px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; width: 4%; border-radius: 4px; background: linear-gradient(90deg, #b88614, var(--gold), var(--gold-hi)); box-shadow: 0 0 12px rgba(255,190,46,.7); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  .bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-100%); animation: shine 1.3s linear infinite; }
+  .st { display: flex; justify-content: space-between; width: 100%; margin-top: 8px; font-size: 12px; color: #b9b9c2; }
+  .ver { position: absolute; right: 12px; bottom: 8px; font-size: 10.5px; color: #6c6c75; }
+  @keyframes shine { to { transform: translateX(100%); } }
+  @keyframes float { 50% { transform: translateY(-5px); } }
+  @keyframes in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style></head>
+<body>
+  <div class="box">
+    <img class="logo" src="logo.png" alt="">
+    <h1>Glory</h1><p class="sub">PvP Client</p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="st"><span id="msg">Starting…</span><span id="pct">4%</span></div>
+  </div>
+  <span class="ver" id="ver"></span>
+<script>
+  const vi = /^vi/i.test(navigator.language || '');
+  const T = { start: vi ? 'Đang khởi động…' : 'Starting…', ui: vi ? 'Đang tải giao diện…' : 'Loading interface…', prep: vi ? 'Đang chuẩn bị…' : 'Getting things ready…', done: vi ? 'Sẵn sàng!' : 'Ready!' };
+  const q = new URLSearchParams(location.search); document.getElementById('ver').textContent = q.get('v') ? 'v' + q.get('v') : '';
+  window.setProgress = (p, k) => { p = Math.max(0, Math.min(100, p | 0)); document.getElementById('fill').style.width = p + '%'; document.getElementById('pct').textContent = p + '%'; if (T[k]) document.getElementById('msg').textContent = T[k]; };
+  document.getElementById('msg').textContent = T.start;
+</script></body></html>

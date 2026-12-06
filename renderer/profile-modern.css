@@ -1,0 +1,89 @@
+/* Trang Hồ sơ — bố cục mới: thẻ xem trước bên trái (như thẻ thành viên), trình chỉnh sửa bên phải, độ hoàn thiện nằm dưới thẻ */
+#page-profile { --am-line: rgba(255,255,255,.09); --am-card: #14161b; --am-card2: #101216; }
+#page-profile .mx-bg, #page-profile .mx-hero .mx-sweep, #page-profile .pf-mark { display: none; }
+#page-profile .card.mx-hero { padding: 0; margin: 0 0 22px; border: 0; background: none; box-shadow: none; overflow: visible; }
+#page-profile .card.mx-hero::before, #page-profile .card.mx-hero::after { content: none; display: none; }
+#page-profile .mx-hero-l h2 { font-family: inherit; font-size: 28px; font-weight: 800; letter-spacing: -.01em; background: none; color: var(--text); -webkit-text-fill-color: currentColor; text-shadow: none; margin: 0 0 4px; }
+#page-profile .mx-hero-l h2::before, #page-profile .mx-hero-l h2::after { content: none; display: none; }
+#page-profile .mx-sub { margin: 0; color: var(--mute); font-size: 14px; }
+
+#page-profile .pf2-grid { max-width: 1140px; margin: 0; grid-template-columns: 380px minmax(0, 1fr); grid-template-areas: "prev edit" "aside edit"; gap: 18px 28px; align-items: start; }
+#page-profile .pf2-prev { grid-area: prev; position: static; gap: 12px; }
+#page-profile .pf2-aside { grid-area: aside; position: static; }
+#page-profile .pf2-edit { grid-area: edit; padding: 26px 28px 20px; border-radius: 22px; border: 1px solid var(--am-line); background: var(--am-card); box-shadow: none; }
+#page-profile .pf2-prev h4.mute { margin: 0; display: block; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--mute); }
+#page-profile .pf2-prev h4.mute::before, #page-profile .pf2-prev h4.mute::after { content: none; display: none; }
+
+/* thẻ xem trước */
+#page-profile .pcard { max-width: none; width: 100%; border-radius: 22px; background: var(--am-card); box-shadow: 0 0 0 1px var(--am-line), 0 24px 50px rgba(0,0,0,.45); overflow: hidden; }
+#page-profile .pc-banner { height: 132px; }
+#page-profile .pc-avwrap { top: 82px; left: 22px; }
+#page-profile .pc-avatar { border-color: var(--am-card); }
+#page-profile .pc-dot { border-color: var(--am-card); }
+#page-profile .pc-body { margin: 62px 14px 14px; padding: 16px; border-radius: 16px; background: var(--am-card2); box-shadow: none; }
+#page-profile .pc-name { font-size: 22px; letter-spacing: -.01em; }
+#page-profile .pf2-rowprev { max-width: none; }
+#page-profile .pf2-rowprev .fr-row { border-radius: 14px !important; border: 1px solid var(--am-line); background: var(--am-card); box-shadow: none; }
+
+/* độ hoàn thiện */
+#page-profile .deco-card.sc { align-items: stretch; text-align: left; padding: 18px 20px; gap: 12px; border-radius: 20px !important; border: 1px solid var(--am-line) !important; background: var(--am-card) !important; box-shadow: none !important; }
+#page-profile .sc-t { color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+#page-profile .sc-pf .chip { align-self: flex-start; border-radius: 999px; background: rgba(255,190,46,.12); color: var(--gold); border: 0; font-weight: 700; }
+#page-profile .sc-prog { height: 6px; }
+#page-profile .sc-ck { grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+
+/* tab dạng gạch chân */
+#page-profile .pf2-tabs { display: flex; gap: 22px; width: 100%; margin: 0 0 24px; padding: 0; border: 0; border-bottom: 1px solid var(--am-line); background: none; border-radius: 0; box-shadow: none; }
+#page-profile .pf2-tabs button { flex: none; padding: 0 0 13px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--mute); font-family: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: 0; text-shadow: none; }
+#page-profile .pf2-tabs button:hover { color: var(--text); }
+#page-profile .pf2-tabs button.on { color: var(--text); border-bottom-color: var(--gold); }
+
+/* trường nhập */
+#page-profile .pf2-pane { gap: 20px; }
+#page-profile .pf2-pane[data-pane="general"] { grid-template-columns: 1fr 1fr; }
+#page-profile .pf2-pane[data-pane="general"] > :nth-child(n+3), #page-profile .pf2-pane .pf-row { grid-column: 1 / -1; }
+#page-profile .field { gap: 8px; }
+#page-profile .field > span { font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); }
+#page-profile .field > span::before { content: none; display: none; }
+#page-profile .cnt { background: none; color: var(--mute); font-weight: 500; padding: 0; }
+#page-profile input[type=text], #page-profile textarea, #page-profile select { height: 42px; border-radius: 11px; border: 1px solid var(--am-line); background: var(--am-card2); box-shadow: none; font-family: inherit; font-size: 14px; }
+#page-profile textarea { height: auto; min-height: 110px; }
+#page-profile input[type=text]:focus, #page-profile textarea:focus, #page-profile select:focus { outline: none; border-color: var(--gold); }
+#page-profile .pf2-status .emo { height: 42px; border-radius: 11px; border: 1px solid var(--am-line); background: var(--am-card2); box-shadow: none; }
+#page-profile .pf2-emojis { border-radius: 12px; background: var(--am-card2); border-color: var(--am-line); }
+#page-profile .chip-opt { font-family: inherit; padding: 8px 14px; border: 1px solid var(--am-line); background: rgba(255,255,255,.03); box-shadow: none; }
+#page-profile .chip-opt.on { color: var(--text); border-color: var(--gold); background: rgba(255,190,46,.12); }
+#page-profile .theme { border-radius: 12px !important; height: 60px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+#page-profile .ghost { border-radius: 10px; border: 1px solid var(--am-line); background: rgba(255,255,255,.05); box-shadow: none; font-family: inherit; text-shadow: none; }
+#page-profile .ghost:hover { background: rgba(255,255,255,.1); }
+#page-profile .pf-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+#page-profile .pf-row > bdi { min-width: 120px; font-size: 13px; font-weight: 600; }
+
+/* thanh lưu */
+#page-profile .pf2-actions { position: sticky; bottom: 0; margin: 26px -28px -20px; padding: 16px 28px; border-top: 1px solid var(--am-line); background: color-mix(in srgb, var(--am-card) 94%, transparent); backdrop-filter: blur(8px); border-radius: 0 0 22px 22px; }
+#page-profile .solid { box-shadow: none !important; border: 0; border-radius: 11px; min-height: 42px; padding: 0 26px; background: var(--gold); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; text-shadow: none; }
+#page-profile .solid:hover { background: var(--gold-hi); }
+@media (max-width: 1180px) { #page-profile .pf2-grid { grid-template-columns: 1fr; grid-template-areas: "prev" "edit" "aside"; } #page-profile .pcard { max-width: 420px; } }
+
+/* ghi đè các kiểu pixel cũ (mc.css dùng !important) */
+#page-profile .card.mx-hero { border: 0 !important; box-shadow: none !important; background: none !important; }
+#page-profile .mx-hero::before, #page-profile .mx-hero::after, #page-profile .pf2-edit::before, #page-profile .pf2-edit::after, #page-profile .pf2-prev::before, #page-profile .pf2-prev::after { content: none !important; display: none !important; }
+#page-profile .pf2-prev { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; }
+#page-profile .pf2-edit { border: 1px solid var(--am-line) !important; box-shadow: none !important; background: var(--am-card) !important; }
+#page-profile .field > span { color: var(--text) !important; font-family: inherit !important; letter-spacing: 0 !important; text-transform: none !important; text-shadow: none !important; }
+#page-profile .field > span::before { content: none !important; display: none !important; }
+#page-profile input[type=text], #page-profile textarea, #page-profile select, #page-profile .pf2-status .emo { border: 1px solid var(--am-line) !important; box-shadow: none !important; border-radius: 11px !important; background: var(--am-card2) !important; }
+#page-profile input[type=text]:focus, #page-profile textarea:focus { border-color: var(--gold) !important; }
+#page-profile .solid, #page-profile .ghost, #page-profile .pf2-tabs button, #page-profile .chip-opt { font-family: inherit !important; text-shadow: none !important; letter-spacing: 0 !important; }
+#page-profile .solid { box-shadow: none !important; border-radius: 11px !important; }
+#page-profile .ghost { box-shadow: none !important; border: 1px solid var(--am-line) !important; border-radius: 10px !important; }
+#page-profile .cnt { box-shadow: none !important; background: none !important; }
+#page-profile .pcard { border: 0 !important; }
+#page-profile .deco-card.sc .chip { box-shadow: none !important; }
+#page-profile .pf2-pane .field, #page-profile .pf2-pane .field input[type=text], #page-profile .pf2-pane textarea, #page-profile .pf2-status { max-width: none !important; width: 100%; box-sizing: border-box; }
+#page-profile .pf2-status .emo { width: 44px; flex: none; }
+#page-profile .sc-pf .chip { border-radius: 999px !important; }
+#page-profile .pf2-grid { grid-template-rows: auto 1fr; }
+#page-profile .pf-row label, #page-profile .pf-row bdi { font-size: 13px; font-weight: 600; color: var(--text); }
+#page-profile .pf-row input[type=color] { vertical-align: middle; margin-left: 6px; }
+#page-profile .chip-opt { text-transform: none !important; }

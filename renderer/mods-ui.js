@@ -3,7 +3,7 @@
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const page = $('#page-mods'), grid = $('#mx-grid'), stateBox = $('#mx-state'), sentinel = $('#mx-sentinel');
   const SRC = ['modrinth', 'curseforge'];
-  const TYPES = ['mod', 'modpack', 'shader', 'resourcepack'], DIR = { mod: 'mods', modpack: 'mods', shader: 'shaderpacks', resourcepack: 'resourcepacks' };   // loại nội dung: mod / shader / resource pack
+  const TYPES = ['mod', 'shader', 'resourcepack'], DIR = { mod: 'mods', shader: 'shaderpacks', resourcepack: 'resourcepacks' };   // loại nội dung: mod / shader / resource pack
   const ls = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const I = {   // biểu tượng nhỏ (chuỗi tĩnh, không có dữ liệu người dùng)
     dl: '<svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg>',
@@ -150,7 +150,7 @@
   async function load(reset) {
     if (M.loading && !reset) return;
     const my = ++M.seq, c = cx();
-    if (c.l === 'vanilla' && (M.type === 'mod' || M.type === 'modpack')) { M.items = []; return showState('vanilla'); }
+    if (c.l === 'vanilla' && M.type === 'mod') { M.items = []; return showState('vanilla'); }
     if (M.src === 'curseforge' && !M.status.curseforge) { M.items = []; return showState('nokey'); }
     if (reset) { M.page = 0; M.items = []; M.btns.clear(); skeleton(); }
     M.loading = true; sentinel.hidden = !reset ? false : true;
@@ -167,7 +167,7 @@
       if (my !== M.seq) return;
       const code = errCode(e);
       if (code === 'key' && M.src === 'curseforge') return showState('nokey');
-      if (code === 'vanilla' && (M.type === 'mod' || M.type === 'modpack')) return showState('vanilla');
+      if (code === 'vanilla' && M.type === 'mod') return showState('vanilla');
       showState('err', errMsg(e));
     } finally { if (my === M.seq) { M.loading = false; sentinel.hidden = !M.more; } }
   }
@@ -221,8 +221,7 @@
     try {
       const r = await glory.modsInstall(h.source, h.id, { fileId, replace, type: h.type || 'mod' });
       const main = r.installed.find((x) => !x.dep), deps = r.installed.filter((x) => x.dep).length;
-      if (main && h.type === 'modpack') { toast(tr('mx.toast.pack', { name: main.name, n: main.count || 0 })); burst(h); }
-      else if (main && h.type === 'shader') { toast(tr('mx.toast.shader', { name: main.name })); burst(h); }
+      if (main && h.type === 'shader') { toast(tr('mx.toast.shader', { name: main.name })); burst(h); }
       else if (main && h.type === 'resourcepack') { toast(tr('mx.toast.rp', { name: main.name })); burst(h); }
       else if (main) { toast(deps ? tr('mx.toast.deps', { name: main.name, n: deps }) : tr('mx.toast.one', { name: main.name })); burst(h); }
       else if (r.blocked.length) { toast(tr('mx.toast.blocked', { name: r.blocked[0].name })); if (r.blocked[0].url) setTimeout(() => glory.extOpen(r.blocked[0].url), 900); }
@@ -285,7 +284,7 @@
     rows.forEach((x, i) => {
       const li = el('li', x.enabled ? '' : 'off'); li.style.setProperty('--i', Math.min(i, 10));
       const nm = el('div', 'nm'), b = el('b'); b.append(el('span', 'n', x.name), srcBadge(x)); if ((x.type || 'mod') !== 'mod') b.append(el('span', 'sb ty-' + x.type, tname(x.type))); if (!x.enabled) b.append(el('span', 'sb off', tr('mx.l.off')));
-      nm.append(b, el('small', '', x.type === 'modpack' ? `${x.version ? x.version + ' · ' : ''}${tr('mx.l.files', { n: x.count || 0 })}` : `${x.version ? x.version + ' · ' : ''}${x.base} · ${fmtSize(x.size)}`));
+      nm.append(b, el('small', '', `${x.version ? x.version + ' · ' : ''}${x.base} · ${fmtSize(x.size)}`));
       li.append(icon(x.icon, x.name), nm);
       const u = (x.type || 'mod') === 'mod' && M.upd[x.file];
       if (u && !u.blocked) { const ub = el('button', 'upd-chip', tr('mx.upd.to', { v: u.to })); ub.type = 'button'; ub.onclick = () => updateOne(x, u); li.append(ub); }
@@ -298,7 +297,7 @@
           if (!armed) { armed = setTimeout(() => { armed = 0; rm.classList.remove('arm'); html(rm, I.trash); }, 2800); rm.classList.add('arm'); rm.textContent = tr('mx.l.confirm'); return; }
           clearTimeout(armed); try { await glory.modsRemove(x.file, x.type || 'mod'); toast(tr('mx.toast.removed', { name: x.name })); } catch (e) { toast(errMsg(e), true); } delete M.upd[x.file]; await loadInstalled(true); updBar();
         };
-        if (x.type === 'modpack') li.append(rm); else li.append(tg, rm);
+        li.append(tg, rm);
       }
       ul.append(li);
     });
@@ -327,9 +326,7 @@
     for (const [x, u] of todo) { try { await glory.modsInstall(u.source, u.id, { fileId: u.fileId, replace: x.file }); delete M.upd[x.file]; n++; } catch (e) { toast(errMsg(e), true); } }
     $('#mx-updall').disabled = false; if (n) toast(tr('mx.toast.updated', { n })); await loadInstalled(true); updBar();
   };
-  $('#mx-addjar').onclick = async () => {
-    if (M.type === 'modpack') { try { const r = await glory.modsPackImport(); if (r) { const p = r.installed[0]; toast(tr('mx.toast.pack', { name: p.name, n: p.count || 0 })); loadInstalled(true); } } catch (e) { toast(errMsg(e), true); } return; }
-    const n = await glory.foldersAdd(DIR[M.type]); if (n) { toast(tr('mx.toast.added', { n })); loadInstalled(true); } };
+  $('#mx-addjar').onclick = async () => { const n = await glory.foldersAdd(DIR[M.type]); if (n) { toast(tr('mx.toast.added', { n })); loadInstalled(true); } };
   $('#mx-openmods').onclick = () => glory.foldersOpen(DIR[M.type]);
 
   // ---------- Trạng thái nguồn (key nằm sẵn trong apikeys.js, không cần nhập) ----------

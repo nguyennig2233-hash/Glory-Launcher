@@ -1,0 +1,7 @@
+/* Glory Shard (hoàn thiện): thẻ ở Shop, chip, thống kê Dev Tab */
+.tb-coin .sh-sep{opacity:.35;margin:0 2px}
+.tb-coin .sh-sh{color:#7fe6ff}
+.sh-card.shard .sh-bal i{font-style:normal;color:#7fe6ff;margin-left:6px;font-size:22px}
+.sh-card.shard .sh-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dv-eco p{margin:4px 0;font-size:13px}
+.dv-eco .dv-ecoRow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}

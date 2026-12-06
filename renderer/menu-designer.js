@@ -371,7 +371,7 @@
     classic: () => ({ vanilla: {}, elements: [] }),
     left: () => { const v = {}; for (const k of VKEYS) v[k] = { dx: -150 }; v['narrator.button.language'].dx = -150; v['narrator.button.accessibility'].dx = -150; v['narrator.button.language'].dy = 0; return { vanilla: v, elements: [] }; },
     minimal: () => ({ vanilla: { 'menu.online': { hide: true }, 'menu.options': { dy: -24 }, 'menu.quit': { dy: -24 } }, elements: [] }),
-    social: () => ({ vanilla: {}, elements: [['Discord', 'https://discord.gg/cvyqQnkPuJ'], ['YouTube', 'https://youtube.com'], ['Website', 'https://example.com']].map((a, i) => ({ type: 'button', label: a[0], action: 'url', value: a[1], tooltip: a[1], ax: 'right', ay: 'bottom', x: -104, y: -24 - i * 24, w: 100, h: 20 })) }),
+    social: () => ({ vanilla: {}, elements: [['Discord', 'https://discord.com'], ['YouTube', 'https://youtube.com'], ['Website', 'https://example.com']].map((a, i) => ({ type: 'button', label: a[0], action: 'url', value: a[1], tooltip: a[1], ax: 'right', ay: 'bottom', x: -104, y: -24 - i * 24, w: 100, h: 20 })) }),
     server: () => ({ vanilla: {}, elements: [{ type: 'button', label: 'Play on server', action: 'server', value: 'mc.example.net', tooltip: 'mc.example.net', ax: 'center', ay: 'top', x: -100, y: 84, w: 200, h: 20 }, { type: 'text', text: 'My PvP Server', color: '#ffff55', shadow: true, size: 1, align: 'center', ax: 'center', ay: 'top', x: -100, y: 78, w: 200, h: 8 }] }),
   };
   tplSel.onchange = () => {

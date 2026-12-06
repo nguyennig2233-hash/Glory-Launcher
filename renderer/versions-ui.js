@@ -6,7 +6,7 @@
   let C = null, loader = 'fabric', q = '', shown = PAGE, state = 'idle';   // idle | loading | fail
   const on = new Set(['release']);                                          // bộ lọc đang bật
 
-  const forgeOk = (v) => !!(C.forge[v] && (!/^\d+(\.\d+)*$/.test(v) || cmpV(v, '1.6.1') >= 0));
+  const forgeOk = (v) => !!(C.forge[v] && (!/^\d+(\.\d+)*$/.test(v) || cmpV(v, '1.7.2') >= 0));
   function cmpV(a, b) { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; }
   const supports = (l, id) => (l === 'vanilla' ? true : l === 'fabric' ? C.fabricSet.has(id) : forgeOk(id));
   const kind = (t) => (t === 'release' ? 'release' : t === 'snapshot' ? 'snapshot' : 'old');

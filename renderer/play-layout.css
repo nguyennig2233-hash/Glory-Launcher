@@ -1,0 +1,30 @@
+/* Tuỳ chỉnh trang Chơi: độ mờ thẻ + bảng Bố cục. --ca = hệ số độ mờ (1 = giao diện gốc) */
+#page-play.pl-custom .card { background: rgba(14, 12, 18, calc(.5 * var(--ca, 1))) !important; backdrop-filter: blur(var(--cb, 16px)) saturate(1.25) !important; text-shadow: 0 1px 6px rgba(0,0,0,.85); }
+#page-play.pl-custom .hero-card { background: linear-gradient(115deg, rgba(20,14,10, calc(.5 * var(--ca, 1))), rgba(14,12,18, calc(.2 * var(--ca, 1)))) !important; }
+#page-play.pl-custom .logcard { background: rgba(8, 8, 12, calc(.6 * var(--ca, 1))) !important; }
+#page-play.pl-custom .card { box-shadow: 0 0 0 2px rgba(0,0,0, calc(.2 + .8 * var(--ca, 1))), 0 10px 26px rgba(0,0,0, calc(.4 * var(--ca, 1))) !important; }
+
+#page-play > .pl-btn { position: absolute; z-index: 6; top: 1px; right: 30px; height: 18px; padding: 0 9px; font-size: 11px; line-height: 18px; border-radius: 4px; color: var(--mute); background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); }
+#page-play > .pl-btn:hover, #page-play > .pl-btn[aria-expanded=true] { color: var(--gold); border-color: rgba(var(--glow), .6); }
+#page-play > .pl-panel { position: absolute; z-index: 7; top: 24px; right: 26px; width: 320px; max-height: calc(100% - 40px); overflow: auto; padding: 14px 16px 16px; border-radius: 6px; background: rgba(12,10,16,.96); box-shadow: 0 0 0 2px #000, 0 12px 34px rgba(0,0,0,.6); }
+#page-play > .pl-panel[hidden] { display: none; }
+.pl-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: var(--gold); }
+.pl-x { color: var(--mute); padding: 2px 8px; }
+.pl-x:hover { color: var(--text); }
+.pl-f { display: block; margin: 10px 0; }
+.pl-f > span { display: flex; gap: 6px; margin-bottom: 4px; color: var(--mute); font-size: 13px; }
+.pl-f input[type=range] { width: 100%; accent-color: var(--gold); }
+.pl-sec { margin: 14px 0 6px; color: var(--mute); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.pl-grp { padding: 4px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.pl-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.pl-chk { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text); font-size: 14px; }
+.pl-chk input { accent-color: var(--gold); }
+.pl-mv button { padding: 2px 8px; color: var(--mute); border-radius: 4px; }
+.pl-mv button:hover:not(:disabled) { color: var(--gold); background: rgba(255,255,255,.06); }
+.pl-mv button:disabled { opacity: .25; cursor: default; }
+.pl-hint { margin: 10px 0; color: var(--mute); font-size: 12px; }
+.pl-reset { width: 100%; padding: 7px 12px; }
+
+#page-play > .pl-peek { position: absolute; z-index: 6; top: 1px; right: 100px; height: 18px; padding: 0 8px; font-size: 11px; line-height: 18px; border-radius: 4px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.1); }
+#page-play > .pl-peek:hover { border-color: rgba(var(--glow), .6); }
+#page-play.pl-peeking .play-top, #page-play.pl-peeking .play-bottom { opacity: 0; transition: opacity .15s; pointer-events: none; }

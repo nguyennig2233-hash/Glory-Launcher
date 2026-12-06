@@ -40,7 +40,7 @@
     "It doesn't matter to us whether you play the cracked or premium version; all that matters is that you get to play Minecraft <3",
     'THIS IS NOT A CHEAT CLIENT, ARGHHH!',
     'This client was made by Devan De Glory, with Kamora supporting behind the scenes. Yes, it really is that small a team.',
-    'BETA v.1.7.0',
+    'BETA v.1.3.9',
     'Who ate my burger???',
     'Thank you for trying my Client <3',
     "Let's scream: RAHHHHHHH!",

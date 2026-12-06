@@ -1,0 +1,25 @@
+/* Glory Shard: ví, bộ chọn đăng miễn phí / thu phí, bộ lọc giá */
+.cm-wallet{display:flex;flex-direction:column;gap:14px;max-width:640px}
+.cm-wallet .wl-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px}
+.cm-wallet h3{margin:0 0 8px;font-size:15px}
+.wl-bal{font-size:34px;font-weight:700;line-height:1.1}
+.wl-bal i{font-style:normal;color:#7fe6ff;margin-left:6px;font-size:24px}
+.wl-sub{opacity:.7;font-size:13px;margin-top:6px}
+.wl-row{display:flex;gap:8px;margin-top:10px}
+.wl-row input{flex:1;min-width:0;letter-spacing:.06em;text-transform:uppercase}
+.wl-msg{min-height:18px;margin-top:8px;font-size:13px}
+.wl-msg.bad{color:#ff7a7a}.wl-msg.ok{color:#8be08b}
+.wl-log div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.wl-log b.pos{color:#8be08b}.wl-log b.neg{color:#ff9c7a}
+.cm-wrap.wallet .cm-stage{display:none}
+.cm-wrap.wallet{grid-template-columns:1fr}
+.cm-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 8px}
+.cm-mode{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}
+.cm-mode b{display:block;margin-bottom:2px}.cm-mode small{opacity:.7}
+.cm-mode.on{border-color:#7fe6ff;background:rgba(127,230,255,.12)}
+.cm-kind{margin-left:6px}
+.cm-price i,.cm-bal i{color:#7fe6ff}
+.cm-price.free b{color:#8be08b}
+.cm-warn{color:#ffb86b}
+.cm-bal{cursor:pointer}
+.dv-shout{width:100%;min-height:96px;margin-top:8px;font-family:monospace;font-size:13px}
