@@ -12,8 +12,8 @@
   function paintChip() {
     const c = coin(), configured = !!(SO && SO.configured);
     chip.hidden = !configured; if (!configured) return;
-    chip.replaceChildren(); const i = el('i', '', '◈'); chip.append(i, el('span', '', c ? String(c.bal) : '0'));
-    const sd = SO && SO.me && SO.me.shard; if (c && sd) { chip.append(el('span', 'sh-sep', '|'), el('i', 'sh-sh', '◆'), el('span', '', String(sd.bal))); }
+    chip.replaceChildren(); const i = window.gsIcon ? window.gsIcon('coin', 15) : el('i', '', '◈'); chip.append(i, el('span', '', c ? String(c.bal) : '0'));
+    const sd = SO && SO.me && SO.me.shard; if (c && sd) { chip.append(el('span', 'sh-sep', '|'), (window.gsIcon ? window.gsIcon('shard', 15) : el('i', 'sh-sh', '◆')), el('span', '', String(sd.bal))); }
     chip.classList.toggle('off', !c); chip.title = c ? ((SO.me.shard) ? tr('sh2.chip', { c: c.bal, s: SO.me.shard.bal }) : tr('sh.chip', { n: c.bal })) : tr('sh.chipNo');
   }
   chip.onclick = () => go('shop');
