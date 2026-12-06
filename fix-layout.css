@@ -1,0 +1,7 @@
+/* Sửa bố cục trang Shop: xếp dọc, rộng hết khung, cuộn theo trang (bản launcher mới xếp thành cột hẹp) */
+#page-shop.pad:not([hidden]) { display: block !important; position: relative !important; width: 100% !important; max-width: none !important; height: auto !important; min-height: 100% !important; box-sizing: border-box !important; overflow: visible !important; columns: auto !important; background: transparent !important; }
+#page-shop .sh-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important; }
+#page-shop .sh-items { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; }
+#page-shop .sh-card, #page-shop .eco-wrap { min-width: 0; margin-bottom: 14px; }
+#page-shop .eco-row { flex-wrap: wrap; }
+#page-shop .eco-row .eco-l { flex: 1 1 200px; }

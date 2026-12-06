@@ -1,0 +1,8 @@
+/* Glory Economy */
+.eco-wrap{display:flex;flex-direction:column;gap:14px;margin:14px 0}
+.eco-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.eco-l{flex:1;min-width:0}
+.eco-l small{opacity:.7;font-size:12px}
+.eco-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.1);margin:5px 0;overflow:hidden}
+.eco-bar i{display:block;height:100%;background:#7fe6ff}
+.eco-rules{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6}

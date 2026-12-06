@@ -1,0 +1,26 @@
+/* Trang Nhân vật */
+.hub-grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 22px; margin-top: 14px; }
+.hub-stage { position: relative; border-radius: 16px; padding: 10px; background: radial-gradient(circle at 50% 38%, rgba(var(--glow), .16), rgba(0,0,0,.35) 70%); border: 1px solid rgba(var(--glow), .22); overflow: hidden; }
+.hub-stage::before { content: ''; position: absolute; inset: auto 0 14px; height: 26px; margin: auto; width: 55%; left: 0; right: 0; bottom: 14px; top: auto; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--glow), .35), transparent); filter: blur(4px); }
+#hub-3d { display: block; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: none; position: relative; }
+#hub-3d:active { cursor: grabbing; }
+.hub-tip { margin: 4px 0 0; text-align: center; font-size: 12px; opacity: .6; }
+.hub-head { display: flex; align-items: center; gap: 14px; }
+.hub-head canvas { width: 56px; height: 56px; image-rendering: pixelated; border-radius: 10px; border: 2px solid rgba(var(--glow), .5); background: rgba(0,0,0,.3); }
+.hub-head h3 { margin: 0; font-size: 24px; }
+.hub-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 14px 0; font-size: 14px; align-items: center; }
+.hub-meta dt { opacity: .6; } .hub-meta dd { margin: 0; display: flex; gap: 8px; align-items: center; min-width: 0; }
+.hub-meta code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.hub-capes { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-top: 8px; }
+.cape-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px 10px; border-radius: 12px; border: 1px solid rgba(var(--glow), .18); background: rgba(255,255,255,.03); transition: transform .18s, border-color .18s, box-shadow .18s; animation: capeIn .35s ease backwards; }
+.cape-card:hover {  border-color: rgba(var(--glow), .6); }
+.cape-card.on { border-color: var(--gold); box-shadow: none; }
+.cape-card canvas { width: 50px; height: 80px; image-rendering: pixelated; }
+.cape-card b { font-size: 12px; text-align: center; line-height: 1.2; }
+.cape-card button { font-size: 12px; padding: 3px 12px; }
+.hub-note { margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: rgba(var(--glow), .1); font-size: 13px; }
+.hub-note.bad { background: rgba(255,80,80,.12); color: #ff9c9c; }
+.hub-empty { margin-top: 24px; padding: 28px; text-align: center; border-radius: 14px; border: 1px dashed rgba(var(--glow), .35); }
+@keyframes capeIn { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+@media (max-width: 760px) { .hub-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cape-card { animation: none; } }

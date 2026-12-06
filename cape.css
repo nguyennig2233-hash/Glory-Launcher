@@ -1,0 +1,54 @@
+/* ===== Cape ở trang Skin (class cpx-* để không đụng class của trang khác) ===== */
+.cpx { margin-top: 18px; padding: 14px 16px 12px; border-radius: 3px; background: rgba(21,21,24,.78); box-shadow: 0 0 0 2px #000, inset 2px 2px 0 rgba(255,255,255,.08), inset -2px -2px 0 rgba(0,0,0,.35); animation: none; }
+.cpx[hidden] { display: none; }
+.cpx-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.cpx-head h4 { margin: 0; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); }
+.cpx-vip { padding: 1px 9px; background: linear-gradient(90deg, var(--gold-hi), var(--gold)); color: var(--ink); font-size: 11px; font-weight: 900; letter-spacing: .08em; box-shadow: 0 0 0 2px #000; }
+.cpx-vip[hidden] { display: none; }
+.cpx-body { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.cpx-slot { position: relative; flex: none; width: 84px; height: 120px; display: grid; place-items: center; background: #1b1b1f; box-shadow: inset 3px 3px 0 rgba(0,0,0,.6), inset -3px -3px 0 rgba(255,255,255,.12), 0 0 0 2px #000; }
+.cpx-slot canvas { width: 60px; height: 96px; image-rendering: pixelated; transition: opacity .25s, filter .25s;  animation: none; }
+.cpx-slot.empty canvas { opacity: 0; }
+.cpx-slot .cpx-none { position: absolute; inset: 0; display: none; place-items: center; padding: 6px; text-align: center; color: var(--mute); font-size: 11.5px; }
+.cpx-slot.empty .cpx-none { display: grid; }
+.cpx-ctl { flex: 1; min-width: 240px; display: grid; gap: 10px; justify-items: start; }
+.cpx-sw { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.cpx-sw input { position: absolute; opacity: 0; pointer-events: none; }
+.cpx-sw i { position: relative; width: 42px; height: 22px; background: #3a3a3f; box-shadow: inset 2px 2px 0 rgba(0,0,0,.55), inset -2px -2px 0 rgba(255,255,255,.12), 0 0 0 2px #000; transition: background .2s; }
+.cpx-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 16px; background: #d8d8dc; box-shadow: inset 2px 2px 0 rgba(255,255,255,.7), inset -2px -2px 0 rgba(0,0,0,.35); transition: transform .2s cubic-bezier(.3,1.4,.5,1); }
+.cpx-sw input:checked + i { background: var(--gold); }
+.cpx-sw input:checked + i::after { transform: translateX(22px); }
+.cpx-sw input:focus-visible + i { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.cpx-seg button { display: inline-flex; align-items: center; gap: 7px; }
+.cpx-seg button.lock { opacity: .6; }
+.cpx-seg button.lock::after { content: "🔒"; font-size: 12px; }
+.cpx-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.cpx-up { cursor: pointer; }
+.cpx-up.off { opacity: .45; cursor: not-allowed; }
+.cpx-note { margin: 12px 0 0; color: #cfcfd6; font-size: 13px; line-height: 1.5; }
+.cpx-hint { margin: 4px 0 0; color: var(--mute); font-size: 12px; }
+.cpx-msg { min-height: 18px; margin: 6px 0 0; font-size: 12.5px; color: var(--gold-hi); }
+.cpx-msg.bad { color: var(--bad, #ff6b5e); }
+@media (prefers-reduced-motion: reduce) { .cpx, .cpx-slot canvas { animation: none; } }
+
+/* ---- Khung upload nâng cấp: xem thử 3 mặt, kéo-thả, cape gần đây ---- */
+.cpx-head { flex-wrap: wrap; }
+.cpx-cur { margin-left: auto; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 10px; font-size: 12px; color: var(--gold-hi); background: rgba(var(--glow), .12); box-shadow: 0 0 0 1px rgba(var(--glow), .4); } .cpx-cur[hidden] { display: none; }
+.cpx-pv { display: grid; gap: 8px; justify-items: center; flex: none; }
+.cpx-view { display: inline-flex; } .cpx-view button { padding: 3px 9px; font-size: 11.5px; }
+.cpx-drop { display: grid; gap: 3px; width: 100%; max-width: 440px; padding: 12px 14px; border: 2px dashed rgba(255,255,255,.22); border-radius: 6px; background: rgba(255,255,255,.03); text-align: left; transition: border-color .15s, background .15s, transform .15s; }
+.cpx-drop b { font-size: 13.5px; color: var(--text); } .cpx-drop span { font-size: 12px; color: var(--mute); line-height: 1.45; }
+.cpx-drop:hover, .cpx-drop:focus-visible { border-color: var(--gold); background: rgba(var(--glow), .07); outline: none; }
+.cpx-drop.drag { border-color: var(--gold-hi); background: rgba(var(--glow), .16); transform: scale(1.015); }
+.cpx-drop.off { border-style: solid; border-color: rgba(255,255,255,.1); }
+.cpx-drop.off:hover { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.03); }
+.cpx-info { margin: -2px 0 0; font-size: 12px; color: var(--mute); } .cpx-info[hidden] { display: none; }
+.cpx-rec { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); } .cpx-rec[hidden] { display: none; }
+.cpx-rec h5 { margin: 0 0 8px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.cpx-recs { display: flex; gap: 8px; flex-wrap: wrap; }
+.cpx-rc { position: relative; display: grid; justify-items: center; gap: 4px; width: 70px; padding: 8px 4px 5px; background: #1b1b1f; border: 0; cursor: pointer; color: var(--text); box-shadow: 0 0 0 2px #000, inset 2px 2px 0 rgba(255,255,255,.07); transition: transform .12s, box-shadow .12s; }
+.cpx-rc:hover, .cpx-rc:focus-visible {  outline: none; box-shadow: 0 0 0 2px var(--gold), inset 2px 2px 0 rgba(255,255,255,.07); }
+.cpx-rc.on { box-shadow: 0 0 0 2px var(--gold-hi); }
+.cpx-rc canvas { width: 30px; height: 48px; image-rendering: pixelated; }
+.cpx-rc span { max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: var(--mute); }
+.cpx-rc i { position: absolute; top: 1px; right: 3px; font-style: normal; font-size: 14px; line-height: 1; color: var(--mute); opacity: 0; } .cpx-rc:hover i, .cpx-rc:focus-within i { opacity: 1; } .cpx-rc i:hover { color: var(--bad, #ff6b5e); }

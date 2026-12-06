@@ -1,0 +1,44 @@
+/* Giao diện SIÊU GỌN (compact.css): 3 mức, bật bằng class dens-1 / dens-2 trên <body> (compact.js điều khiển). Mức 0 = nguyên bản.
+   Mọi quy tắc dùng selector chung (thẻ + vài class chính) để áp cho toàn bộ trang mà không phải sửa từng file CSS. */
+body.dens-1, body.dens-2 { font-size: 14px; line-height: 1.4; }
+body.dens-1 .pad, body.dens-2 .pad { padding: 16px 20px; }
+body.dens-1 .topbar { height: 46px; gap: 12px; } body.dens-1 .topnav button { padding: 14px 9px; }
+body.dens-1 main h1 { font-size: 22px; margin: 0 0 4px; } body.dens-1 main h2 { font-size: 17px; } body.dens-1 main h3 { font-size: 14.5px; }
+body.dens-1 main button { padding: 6px 11px; } body.dens-1 main input, body.dens-1 main select, body.dens-1 main textarea { padding: 6px 9px; }
+
+body.dens-2 { font-size: 13px; line-height: 1.36; }
+body.dens-2 .pad { padding: 10px 14px; }
+body.dens-2 .topbar { height: 38px; gap: 8px; padding-left: 10px; }
+body.dens-2 .tb-brand { gap: 6px; } body.dens-2 .tb-brand img { width: 22px; height: 22px; } body.dens-2 .tb-brand span { display: none; } body.dens-2 .tb-brand b { font-size: 14px; letter-spacing: .08em; }
+body.dens-2 .topnav { gap: 0; } body.dens-2 .topnav button { padding: 11px 8px; font-size: 11px; letter-spacing: .05em; gap: 5px; } body.dens-2 .topnav button svg { width: 14px; height: 14px; }
+body.dens-2 .tb-right { gap: 2px; } body.dens-2 .tb-right button { padding: 5px 7px; }
+body.dens-2 .side { width: 150px; padding: 4px 6px 8px; gap: 1px; } body.dens-2 .side button { padding: 6px 9px; gap: 7px; border-radius: 7px; font-size: 12.5px; } body.dens-2 .side-brand { padding: 2px 6px 8px; }
+body.dens-2 main h1 { font-size: 18px; margin: 0 0 2px; line-height: 1.2; } body.dens-2 main h2 { font-size: 14.5px; margin: 0 0 2px; } body.dens-2 main h3 { font-size: 13px; margin: 0 0 2px; } body.dens-2 main h4 { font-size: 12.5px; margin: 0 0 2px; }
+body.dens-2 main p { margin: 0 0 4px; } body.dens-2 main small, body.dens-2 .hint { font-size: 11px; }
+body.dens-2 main button { padding: 4px 9px; border-radius: 7px; font-size: 12px; }
+body.dens-2 main input, body.dens-2 main select, body.dens-2 main textarea { padding: 4px 7px; font-size: 12px; border-radius: 7px; }
+body.dens-2 main .field, body.dens-2 main label { margin-bottom: 3px; }
+body.dens-2 main section > * + * { margin-top: 8px; }
+
+/* Shop + rank */
+body.dens-2 .gs-top { margin-bottom: 4px; } body.dens-2 .gs-top p { font-size: 11.5px; } body.dens-2 .gs-hero { gap: 8px; margin-bottom: 8px; }
+body.dens-2 .gs-spot { padding: 12px 16px; min-height: 0; } body.dens-2 .gs-sart svg, body.dens-2 .gs-sart .rk-ico { width: 84px; height: 84px; } body.dens-2 .gs-spt h2 { font-size: 20px; }
+body.dens-2 .gs-wallet { padding: 10px 12px; gap: 6px; } body.dens-2 .gs-bal { padding: 6px 10px; } body.dens-2 .gs-bal b { font-size: 17px; }
+body.dens-2 .gs-tabs { padding: 3px; gap: 2px; margin-bottom: 8px; } body.dens-2 .gs-tabs button { padding: 5px 10px; }
+body.dens-2 .gs-sec { margin-bottom: 10px; } body.dens-2 .gs-sh { margin-bottom: 5px; } body.dens-2 .gs-sh h2 { font-size: 15px; } body.dens-2 .gs-sh p { font-size: 11.5px; }
+body.dens-2 .gs-grid { gap: 8px; } body.dens-2 .gs-card { gap: 0; } body.dens-2 .gs-art { height: 74px; } body.dens-2 .gs-body { padding: 8px 10px; } body.dens-2 .gs-foot { padding: 6px 10px 8px; }
+body.dens-2 .rk-grid { gap: 8px; } body.dens-2 .rk-card { padding: 10px; gap: 6px; border-radius: 12px; } body.dens-2 .rk-ch h3 { font-size: 16px; } body.dens-2 .rk-price strong { font-size: 19px; }
+body.dens-2 .rk-pl { gap: 3px; } body.dens-2 .rk-pl li { font-size: 11.5px; line-height: 1.3; } body.dens-2 .rk-per button { padding: 2px 7px; font-size: 11px; } body.dens-2 .rk-chips span { font-size: 10.5px; padding: 2px 7px; }
+body.dens-2 .rk-act { gap: 4px; } body.dens-2 .rk-lifehint { font-size: 10.5px; } body.dens-2 .rk-status { padding: 5px 9px; margin-bottom: 8px; }
+
+/* Cosmetics / Footprint editor / thẻ chung */
+body.dens-2 .gd-g, body.dens-2 .gd-r { gap: 5px; } body.dens-2 .gd-r { padding: 3px 0; } body.dens-2 .cm-top, body.dens-2 .cm-tabs { gap: 4px; margin-bottom: 6px; }
+body.dens-2 .pcard { font-size: 12.5px; } body.dens-2 .gs-dlg { padding: 16px 18px; } body.dens-2 .gs-dlg h3 { font-size: 16px; }
+body.dens-2 .rk-lc { padding: 18px; gap: 12px 20px; } body.dens-2 .rk-lh h2 { font-size: 20px; }
+/* nút đổi mật độ */
+#btn-dens { display: grid; place-items: center; } #btn-dens svg { width: 16px; height: 16px; } #btn-dens b { font-size: 9px; position: absolute; right: 1px; bottom: 1px; color: var(--gold, #ffd24a); }
+#btn-dens { position: relative; }
+/* bỏ lề trống: nội dung lấp đầy chiều ngang */
+body.dens-1 .gs, body.dens-1 .qp, body.dens-2 .gs, body.dens-2 .qp { max-width: none; margin: 0; }
+body.dens-2 .field, body.dens-2 .acc-list, body.dens-2 .fr-list, body.dens-2 .fr-block, body.dens-2 .note, body.dens-2 .vnote { max-width: none; }
+body.dens-2 .field { margin-bottom: 8px; } body.dens-2 .acc-list { margin-top: 8px; } body.dens-2 .note { margin-top: 8px; }

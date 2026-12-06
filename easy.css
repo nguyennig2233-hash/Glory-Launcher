@@ -1,0 +1,32 @@
+.ez-bg{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62)}
+.ez{width:min(560px,92vw);background:#121318;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ez h2{margin:0 0 10px;font-size:18px}
+.ez-st{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;margin:6px 0;border-radius:10px;background:rgba(255,255,255,.05)}
+.ez-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#ffc23a;color:#111}
+.ez-st b{display:block;font-size:14px}
+.ez-st span{font-size:12.5px;opacity:.75}
+.ez-ft{display:flex;gap:8px;align-items:center;margin-top:12px}
+.ez-ft small{flex:1;opacity:.55}
+.ez-ft button{padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:inherit;cursor:pointer}
+.ez-ft .pri{background:#ffc23a;color:#111;border-color:#ffc23a;font-weight:600}
+.ez-q{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.ez-q h4{margin:0 0 6px;font-size:13px;opacity:.8}
+/* ===== Giao diện sạch, dễ đọc cho mọi trang (thay kiểu pixel vuông) ===== */
+main h2, main .hub-head h3, main h4.mute, main .st-tile b { font-family: inherit; letter-spacing: 0; text-shadow: none; }
+main h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+main section > h2::before, main .pg-head h2::before { display: none; }
+main h4.mute { font-size: 13px; font-weight: 600; }
+main .solid, .ez-bg .solid, .g-modal .solid { font-family: inherit; letter-spacing: 0; text-shadow: none; border-radius: 9px !important; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 2px 8px rgba(0,0,0,.3) !important; font-weight: 700; }
+main .solid:active:not(:disabled) { box-shadow: 0 1px 3px rgba(0,0,0,.4) inset !important; }
+main .ghost { border-radius: 9px !important; background: rgba(255,255,255,.07); color: inherit; box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; font-family: inherit; }
+main .ghost:hover:not(:disabled) { background: rgba(255,255,255,.14); color: #fff; }
+main input[type=text], main input[type=search], main textarea, main select { border-radius: 9px !important; background: rgba(255,255,255,.05) !important; box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset !important; }
+main input[type=text]:focus, main textarea:focus, main select:focus { box-shadow: 0 0 0 2px var(--gold, #ffc23a) inset !important; outline: none; }
+main .card, main .st-tile, main .cape-card, main .hub-stage, main .ms-flow, main .pg { border-radius: 14px !important; box-shadow: 0 0 0 1px rgba(255,255,255,.09) inset, 0 8px 22px rgba(0,0,0,.3) !important; }
+main .card:hover, main .st-tile:hover, main .cape-card:hover { box-shadow: 0 0 0 1px var(--gold, #ffc23a) inset, 0 10px 26px rgba(0,0,0,.38) !important; }
+main .seg, main .chip, main .tag, main .pill { border-radius: 999px !important; box-shadow: none; }
+main .seg button { border-radius: 999px !important; }
+main .pg-bar { height: 8px; border-radius: 999px !important; box-shadow: none; overflow: hidden; }
+main .acc-list li, main .fr-row, main .st-lb li { border-radius: 10px !important; }
+body::before { opacity: .035; }
+#page-friends #fr-setup, #page-friends #fr-google { max-width: min(100%, 700px); }

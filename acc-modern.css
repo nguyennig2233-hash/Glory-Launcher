@@ -1,0 +1,101 @@
+/* Trang Tài khoản — kiểu hiện đại, cùng ngôn ngữ với menu Modern: phẳng, bo tròn, chữ sans, màu nhấn chỉ ở icon và nút chính */
+#page-accounts { --am-line: rgba(255,255,255,.09); --am-card: #14161b; --am-card2: #101216; }
+#page-accounts h2 { font-family: inherit; font-size: 28px; font-weight: 800; letter-spacing: -.01em; margin: 0 0 4px; text-shadow: none; }
+#page-accounts h2::before, #page-accounts h2::after { content: none; display: none; }
+#page-accounts > .hint { margin: 0 0 18px; max-width: 560px; color: var(--mute); font-size: 14px; }
+#page-accounts .mc-strip { display: none; }
+
+/* thẻ đăng nhập */
+#page-accounts .acc-grid { max-width: 940px; gap: 14px; margin: 0 0 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#page-accounts .acc-card { padding: 18px; border-radius: 18px; border: 1px solid var(--am-line); background: var(--am-card); box-shadow: none; overflow: visible; transition: border-color .18s, background .18s; }
+#page-accounts .acc-card::before, #page-accounts .acc-card::after { content: none; display: none; }
+#page-accounts .acc-card:hover { border-color: rgba(255,255,255,.2); box-shadow: none; }
+#page-accounts .ac-head { gap: 14px; margin-bottom: 14px; }
+#page-accounts .ac-head b { display: block; font-family: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0; text-shadow: none; }
+#page-accounts .ac-head span:not(.tag) { display: block; margin-top: 2px; color: var(--mute); font-size: 12.5px; line-height: 1.4; }
+#page-accounts .ac-ico { width: 44px; height: 44px; border-radius: 13px; box-shadow: none; background-color: rgba(255,255,255,.07); background-size: 24px; background-repeat: no-repeat; background-position: center; }
+#page-accounts .ac-ico.sm { width: 24px; height: 24px; border-radius: 8px; background-size: 14px; }
+#page-accounts .dc-box .ac-ico { background-color: #5865f2; }
+#page-accounts .vip-box { border-color: rgba(255,190,46,.35); background: linear-gradient(160deg, rgba(255,190,46,.09), var(--am-card) 60%); }
+#page-accounts .vip-box .ac-ico.vip { box-shadow: none; }
+#page-accounts .vip-box .tag { margin-top: 4px; }
+
+/* nút + ô nhập */
+#page-accounts .solid, #page-accounts .ghost, #page-accounts .acc-card button { font-family: inherit; letter-spacing: 0; text-shadow: none; }
+#page-accounts .solid { box-shadow: none !important; border: 0; border-radius: 11px; min-height: 40px; padding: 0 18px; background: var(--gold); color: var(--ink); font-size: 14px; font-weight: 800; transition: background .15s, transform .1s; }
+#page-accounts .solid:hover { background: var(--gold-hi); } #page-accounts .solid:active { transform: scale(.985); }
+#page-accounts .ms-btn { width: 100%; justify-content: center; gap: 10px; }
+#page-accounts .ghost, #page-accounts .acc-card .row button:not(.solid), #page-accounts .ms-code button, #page-accounts .ms-flow button { border-radius: 10px; border: 1px solid var(--am-line); background: rgba(255,255,255,.05); color: var(--text); box-shadow: none; }
+#page-accounts .ghost:hover, #page-accounts .ms-code button:hover { background: rgba(255,255,255,.1); }
+#page-accounts input[type=text] { height: 40px; border-radius: 11px; border: 1px solid var(--am-line); background: var(--am-card2); box-shadow: none; font-family: inherit; font-size: 14px; }
+#page-accounts input[type=text]:focus { outline: none; border-color: var(--gold); }
+#page-accounts .acc-card .row { gap: 8px; margin-top: 0; }
+#page-accounts .acc-card .hint { margin: 10px 0 0; font-size: 12.5px; color: var(--mute); }
+#page-accounts .dcl-help { margin-top: 8px; border-radius: 999px; padding: 4px 12px 4px 6px; font-size: 12.5px; }
+#page-accounts .ms-code b { font-family: ui-monospace, Consolas, monospace; letter-spacing: .12em; }
+
+/* nhóm tài khoản */
+#page-accounts .acc-sub { max-width: 940px; margin: 26px 0 0 !important; padding: 0 0 10px; border: 0; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+#page-accounts .acc-sub em { margin-left: 4px; min-width: 0; padding: 1px 9px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--mute); font-size: 11.5px; font-weight: 700; }
+#page-accounts .acc-list { max-width: 940px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 0; }
+#page-accounts .acc-item { position: relative; gap: 12px; padding: 10px 12px; border-radius: 14px !important; border: 1px solid var(--am-line); background: var(--am-card); box-shadow: none; transition: border-color .15s, background .15s; }
+#page-accounts .acc-item:hover { border-color: rgba(255,255,255,.2); }
+#page-accounts .acc-item::after { content: none !important; display: none; }
+#page-accounts .acc-item.on { border-color: rgba(255,190,46,.6); background: linear-gradient(160deg, rgba(255,190,46,.1), var(--am-card) 70%); }
+#page-accounts .acc-item.on::before { content: ""; position: absolute; right: 12px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); font-size: 0; }
+#page-accounts .acc-item .slot { width: 46px; height: 46px; border-radius: 12px; background: var(--am-card2); box-shadow: none; border: 0; }
+#page-accounts .acc-item .name { font-family: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: 0; }
+#page-accounts .acc-item .tag { border-radius: 999px; background: rgba(255,255,255,.07); color: var(--mute); font-weight: 600; }
+#page-accounts .acc-item .acts button { border-radius: 8px; border: 1px solid var(--am-line); background: rgba(255,255,255,.04); color: var(--mute); font-family: inherit; font-size: 12px; }
+#page-accounts .acc-item .acts button:hover { color: var(--text); background: rgba(255,255,255,.1); }
+
+/* thẻ nhân vật bên phải */
+#page-accounts .deco-side { top: 30px; }
+#page-accounts .dc-acc { border-radius: 20px; border: 1px solid var(--am-line); background: radial-gradient(240px 200px at 50% 28%, rgba(255,190,46,.1), transparent 70%), var(--am-card); box-shadow: none; }
+#page-accounts .dc-acc > b { font-family: inherit; font-size: 18px; font-weight: 800; letter-spacing: 0; }
+#page-accounts .dc-ring { border: 1px solid rgba(255,190,46,.4); } #page-accounts .dc-ring.r2 { display: none; }
+#page-accounts .dc-acc .chip { border-radius: 999px; }
+@media (max-width: 1250px) { #page-accounts .acc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { #page-accounts .acc-list, #page-accounts .acc-grid { grid-template-columns: 1fr; } }
+#page-accounts .ac-head b { color: var(--text); }
+#page-accounts .deco-side .card { border-radius: 20px; border: 1px solid var(--am-line); background: var(--am-card); box-shadow: none; }
+#page-accounts .deco-side .card::before, #page-accounts .deco-side .card::after { content: none; display: none; }
+#page-accounts .deco-side .dc-acc { background: radial-gradient(240px 200px at 50% 28%, rgba(255,190,46,.1), transparent 70%), var(--am-card); }
+#page-accounts .sc-h h3 { color: var(--text); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+#page-accounts .sc-h svg { stroke: var(--mute); }
+#page-accounts .deco-card.sc { align-items: stretch; text-align: left; padding: 18px; gap: 10px; border-radius: 20px !important; border: 1px solid var(--am-line) !important; background: var(--am-card) !important; box-shadow: none !important; }
+#page-accounts .sc-t { color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+#page-accounts .sc-r { font-size: 13.5px; } #page-accounts .sc-r span { color: var(--mute); }
+#page-accounts .sc-bar { height: 6px; }
+#page-accounts .deco-card.dc-acc { border-radius: 20px !important; border: 1px solid var(--am-line) !important; box-shadow: none !important; }
+
+/* ===== Bố cục mới (1.3.9): cột trái = tài khoản của bạn, cột phải = thêm tài khoản ===== */
+@media (min-width: 1001px) {
+  #page-accounts:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 32px; align-content: start; max-width: 1220px; padding-right: 44px; }
+  #page-accounts > h2, #page-accounts > .hint { grid-column: 1 / -1; }
+  #page-accounts > .deco-side { position: static; grid-column: 1; grid-row: 3; width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; margin-bottom: 4px; }
+  #page-accounts .acc-rail-t { grid-column: 2; grid-row: 3; margin: 0 0 12px; align-self: end; font-size: 16px; font-weight: 800; }
+  #page-accounts > .acc-grid { grid-column: 2; grid-row: 4 / span 6; grid-template-columns: 1fr; align-self: start; max-width: none; gap: 12px; position: sticky; top: 8px; }
+  #page-accounts > .acc-grid .ms-box { order: 1; } #page-accounts > .acc-grid .g-box { order: 2; } #page-accounts > .acc-grid .acc-off { order: 3; } #page-accounts > .acc-grid .dc-box { order: 4; } #page-accounts > .acc-grid .vip-box { order: 5; }
+  #page-accounts #acc-sec-ms, #page-accounts #acc-sec-g, #page-accounts #acc-sec-off { grid-column: 1; }
+  #page-accounts #acc-sec-ms { grid-row: 4; } #page-accounts #acc-sec-g { grid-row: 5; } #page-accounts #acc-sec-off { grid-row: 6; }
+  #page-accounts .acc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  #page-accounts .acc-sub { max-width: none; }
+  /* thẻ nhân vật nằm ngang: avatar trái, thông tin phải */
+  #page-accounts .deco-card.dc-acc { flex-direction: column; justify-content: center; padding: 18px; }
+  #page-accounts .dc-acc .dc-stage { height: 170px; }
+  #page-accounts .dc-acc .dc-ring { width: 130px; height: 130px; }
+  #page-accounts .dc-acc .dc-p { display: none; }
+  #page-accounts .acc-card { padding: 16px; }
+  #page-accounts .acc-card .ac-head { margin-bottom: 12px; }
+}
+@media (min-width: 1001px) and (max-width: 1250px) { #page-accounts:not([hidden]) { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 22px; } #page-accounts .acc-list { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { #page-accounts .acc-rail-t { margin-top: 18px; } }
+#page-accounts .acc-rail-t { font-family: inherit; letter-spacing: 0; }
+@media (min-width: 1001px) {
+  #page-accounts:not([hidden]) { grid-template-rows: auto auto auto auto auto auto 1fr; }
+  #page-accounts > .hint { grid-column: 1; grid-row: 2; }
+  #page-accounts .acc-rail-t { grid-column: 2; grid-row: 2; align-self: end; margin: 0 0 12px; }
+  #page-accounts > .acc-grid { grid-row: 3 / 8; }
+  #page-accounts .dc-acc .dc-stage { height: 150px; }
+}
