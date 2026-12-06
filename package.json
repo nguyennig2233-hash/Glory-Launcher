@@ -1,0 +1,103 @@
+{
+  "name": "glory-launcher",
+  "version": "1.9.1",
+  "description": "Glory PvP Client launcher",
+  "author": "Devan De Glory",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:nsis": "electron-builder --win nsis",
+    "preview:setup": "electron . --setup --dry-run",
+    "preview:uninstall": "electron . --uninstall --dry-run",
+    "prerelease": "node scripts/make-notes.js",
+    "release": "electron-builder --win portable --publish always"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "electron-updater": "^6.3.9",
+    "minecraft-launcher-core": "^3.18.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "gg.glory.launcher",
+    "productName": "Glory PvP Client",
+    "copyright": "Copyright © 2026 Devan De Glory. All rights reserved.",
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "files": [
+      "main.js",
+      "menuvideo.js",
+      "preload.js",
+      "overlay-preload.js",
+      "social.js",
+      "relay.js",
+      "mcping.js",
+      "google.js",
+      "versions.js",
+      "fastfetch.js",
+      "msauth.js",
+      "mcprofile.js",
+      "stats.js",
+      "mcicons.js",
+      "fid.js",
+      "modhub.js",
+      "apikeys.js",
+      "renderer/**/*",
+      "LICENSE.txt",
+      "THIRD_PARTY_NOTICES.txt",
+      "skin-pack.js",
+      "setup/**/*",
+      "updater.js",
+      "selfupdate.js",
+      "cape.js",
+      "bgserve.js",
+      "texpack.js",
+      "menu.js",
+      "cosmetics.js"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/mods",
+        "to": "mods"
+      },
+      {
+        "from": "resources/cosmetics",
+        "to": "cosmetics"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Glory PvP Client",
+      "artifactName": "Glory-PvP-Client-Setup.exe",
+      "uninstallDisplayName": "Glory PvP Client",
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "Glory-PvP-Client-Setup-${version}.exe"
+    },
+    "releaseInfo": {
+      "releaseNotesFile": "release-notes.md"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "nguyennig2233-hash",
+        "repo": "Glory-Launcher",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
