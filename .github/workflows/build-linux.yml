@@ -1,0 +1,33 @@
+name: Build Linux
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Cài thư viện
+        run: |
+          npm install
+          ELV=$(node -e "const p=require('./package.json');const v=(p.devDependencies&&p.devDependencies.electron)||(p.dependencies&&p.dependencies.electron)||'33.2.0';console.log(String(v).replace(/^[^0-9]*/,''))")
+          npm install --no-save electron@$ELV electron-builder@25.1.8
+      - name: Đóng gói AppImage + deb
+        run: npx electron-builder --linux --config electron-builder.linux.yml --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glory-linux
+          path: |
+            dist-linux/*.AppImage
+            dist-linux/*.deb
+      - name: Gắn vào bản phát hành (khi đẩy tag vX.Y.Z)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" dist-linux/*.AppImage dist-linux/*.deb --clobber
