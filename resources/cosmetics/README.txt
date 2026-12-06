@@ -1,0 +1,1 @@
+Jar của mod Glory Cosmetics (glory-cosmetics-<phiên bản>-<số>.jar) đặt ở đây. Tải từ GitHub Actions "Build Glory Cosmetics" (artifact ALL-glory-cosmetics), rồi chạy: node scripts/install-cosmetics.js <thư mục chứa jar>
