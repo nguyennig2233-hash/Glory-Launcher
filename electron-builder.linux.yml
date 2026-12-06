@@ -1,0 +1,18 @@
+appId: com.glory.launcher
+productName: Glory PvP Client
+directories:
+  output: dist-linux
+files:
+  - "**/*"
+  - "!dist*/**"
+  - "!**/*.bak*"
+  - "!.github/**"
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Game
+  icon: renderer/logo.png
+  maintainer: Devan De Glory
+  synopsis: Glory PvP Client launcher
+artifactName: Glory-PvP-Client-${version}-linux-${arch}.${ext}

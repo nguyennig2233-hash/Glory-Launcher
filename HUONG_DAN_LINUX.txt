@@ -1,0 +1,43 @@
+GLORY PvP CLIENT TRÊN LINUX
+===========================
+
+PHẦN 1. MOD TRONG GAME
+Mod là Java thuần nên chạy trên Linux y như Windows. Không cần sửa gì. (Chỉ cần JDK 21 để tự build; launcher tự tải Java khi chơi.)
+
+PHẦN 2. LAUNCHER: SỬA CODE
+1) Chép file main.js trong thư mục này đè lên main.js của project launcher (cùng thư mục với package.json).
+   Những gì đổi: tự tải đúng Java cho Linux (và macOS) thay vì chỉ Windows; Linux không tự cài đè bản mới, chỉ báo có bản mới và mở trang tải.
+2) Chép file electron-builder.linux.yml vào cùng thư mục với package.json.
+3) Chép thư mục .github (có file workflows/build-linux.yml) vào gốc project.
+   Lưu ý: thư mục tên ".github" bắt đầu bằng dấu chấm; nếu Windows không hiện thì bật "Hidden items" trong File Explorer (tab View).
+
+PHẦN 3. TẠO FILE CÀI CHO LINUX (không cần máy Linux)
+1) Đưa project lên GitHub như bạn vẫn làm (commit + push), gồm cả 3 thứ ở Phần 2.
+2) Mở trang repo Glory-Launcher trên GitHub, bấm tab "Actions".
+3) Bấm "Build Linux" ở cột trái, bấm nút "Run workflow" → "Run workflow" (màu xanh).
+4) Chờ khoảng 3 đến 6 phút đến khi có dấu tích xanh. Bấm vào lần chạy đó, cuối trang mục "Artifacts" bấm "glory-linux" để tải về file .zip. Trong đó có:
+   - Glory-PvP-Client-<phiên bản>-linux-x86_64.AppImage  (chạy mọi bản Linux)
+   - Glory-PvP-Client-<phiên bản>-linux-amd64.deb        (Ubuntu / Debian / Mint)
+5) Muốn tự gắn vào bản phát hành (Release): tạo tag dạng v1.6.1 trùng bản Release rồi push tag đó. File sẽ tự được thêm vào Release.
+
+PHẦN 4. NGƯỜI DÙNG LINUX CÀI NHƯ THẾ NÀO
+AppImage: bấm chuột phải file → Properties → Permissions → bật "Allow executing file as program" → bấm đúp để chạy.
+   (Nếu báo lỗi "FUSE": cài libfuse2, ví dụ Ubuntu chạy: sudo apt install libfuse2)
+Deb: bấm đúp file .deb → Install. Hoặc chạy: sudo apt install ./tên-file.deb
+
+LƯU Ý
+- Đăng nhập Microsoft và lưu phiên cần "keyring" (GNOME Keyring hoặc KWallet). Ubuntu/Fedora/KDE thường có sẵn. Nếu không có, launcher vẫn chạy nhưng phải đăng nhập lại mỗi lần mở.
+- Dữ liệu game nằm trong thư mục ~/.config/.glory
+- Bản Linux chạy trên CPU 64-bit Intel/AMD (x64) và ARM64 cho phần tải Java.
+- Mình chưa chạy thử bản Linux thật (môi trường của mình không có Minecraft/Electron Linux). Nếu có lỗi khi chạy, gửi mình nội dung file crash.log trong ~/.config/.glory (hoặc ảnh lỗi).
+
+
+=== CẬP NHẬT: Cài đặt mod + nền động trong launcher (Linux) ===
+Bản này đã gồm mục "Cài đặt mod" của launcher (menu trong game đã bỏ, mọi tuỳ chọn và nền động chỉnh trong launcher).
+Cách cập nhật (giống các lần trước):
+1. Giải nén zip này.
+2. Mở thư mục "lx", chọn hết mọi thứ bên trong (Ctrl+A), Ctrl+C.
+3. Dán đè (Ctrl+V) vào thư mục launcher của bạn, chọn "Replace/Ghi đè" cho các file trùng.
+4. Chạy lại launcher. Cột trái có mục "Cài đặt mod" (dưới mục "Mod").
+5. File mod .jar là cùng một file với bản Windows (làm theo HUONG_DAN.txt trong glory-modcfg.zip để build mod 1 lần là dùng được cho cả Windows và Linux).
+Trên Linux, thư mục nền động nằm trong thư mục game của instance, nút "Mở thư mục" dùng trình quản lý file mặc định của máy.
