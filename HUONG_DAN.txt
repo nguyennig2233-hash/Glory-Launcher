@@ -1,28 +1,7 @@
-BẢN VÁ: Iris + OptiFine + tab Modpack trong bảng chọn phiên bản
-==============================================================
-
-Cái gì thay đổi
-- Bảng "Chọn phiên bản" có 6 tab: Fabric, Forge, Iris, OptiFine, Vanilla, Modpack.
-- Iris: chạy Fabric + Sodium + Iris (tự tải từ Modrinth ở lần chạy đầu, có thư mục game riêng "<phiên bản>-iris").
-- OptiFine: tự tải từ mirror BMCLAPI, vá và cài ở lần chạy đầu (thư mục game riêng "<phiên bản>-optifine").
-  Nếu tự tải lỗi: tải file OptiFine_<mc>_<loại>_<bản>.jar (giữ nguyên tên gốc) rồi bấm "Nhập file OptiFine .jar" ở tab OptiFine.
-- Modpack: cài modpack ở trang Mod -> Modpacks sẽ tạo MỘT BẢN RIÊNG mang tên modpack (thư mục game riêng, mod riêng).
-  Tab Modpack liệt kê các bản đó. Mỗi dòng có Chọn / Chơi / ✕ (xóa modpack và thư mục game của nó).
-  Cài modpack không còn bắt phải chọn đúng phiên bản Minecraft trước: bản nào của pack thì pack tự tạo đúng bản đó.
-  Hỗ trợ modpack Fabric và Forge (.mrpack). Modpack Quilt / NeoForge sẽ báo không hỗ trợ.
-  Modpack chạy không kèm mod Glory/FPS (chỉ mod của chính pack).
-
-Cách cài (làm đúng từng bước)
-1. Tắt hẳn launcher (nếu đang mở).
-2. Giải nén file zip này ra một thư mục bất kỳ (chuột phải zip -> Extract All).
-3. Mở thư mục glory-launcher của bạn (thư mục có file main.js). Bấm vào thanh địa chỉ phía trên cửa sổ, gõ  cmd  rồi Enter.
-4. Trong cửa sổ đen vừa hiện, gõ:   node "<đường dẫn thư mục vừa giải nén>\patch-loaders.js" .
-   (dấu chấm cuối nghĩa là "thư mục hiện tại"). Mẹo: kéo file patch-loaders.js từ Explorer thả vào cửa sổ đen để tự điền đường dẫn.
-5. Thấy toàn dòng "OK" và chữ XONG là được. Có dòng FAIL thì chụp màn hình gửi mình.
-6. Mở lại launcher.
-
-Cách dùng
-- Bấm nút phiên bản -> chọn tab Iris / OptiFine -> Chọn hoặc Chơi. Lần đầu sẽ tải hơi lâu.
-- Cài modpack: Mod -> Modpacks -> cài. Khi xong có thông báo góc dưới phải "Đã thêm modpack ... thành một bản riêng" kèm nút "Chọn bản này".
-  Sau đó mở bảng phiên bản -> tab Modpack.
-- Gỡ bản vá: các file gốc được lưu cạnh với đuôi .bak9 (main.js.bak9, modhub.js.bak9, preload.js.bak9, renderer\*.bak9).
+BO LAUNCHER DAY DU (co tab Server, Cai dat mod, giao dien moi)
+1. Giai nen zip, mo thu muc "glory-launcher-day-du".
+2. Ctrl+A de chon het, Ctrl+C.
+3. Mo thu muc launcher cua ban (thu muc co package.json), Ctrl+V, chon "Replace the files in the destination".
+   Cac file cua thu muc renderer se vao dung thu muc renderer cua ban.
+4. Chay lai launcher. Cot trai se co muc "Server" (ngay duoi "Choi game") va "Cai dat mod".
+Muc Server can may chu Social ban cap nhat (file glory-server.js / partners.js trong glory-rank-shop.zip, thu muc 2_SERVER) de hien phan "Server cong tac".
