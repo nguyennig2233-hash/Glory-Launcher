@@ -1,0 +1,52 @@
+/* Thư viện phiên bản */
+.ver-btn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.ver-btn:hover { border-color: rgba(var(--glow), .6); box-shadow: none; }
+.ver-btn #ver-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ver-btn svg { flex: none; color: var(--mute); }
+.ver-btn.warn { border-color: var(--gold-lo); }
+
+.vlib .vl-box { width: min(760px, 94vw); height: min(640px, 90vh); display: flex; flex-direction: column; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 24px 80px rgba(0,0,0,.6); overflow: hidden; }
+.vl-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 6px; }
+.vl-head h3 { margin: 0; font-size: 18px; }
+.vl-close { width: 32px; height: 32px; border-radius: 8px; color: var(--mute); }
+.vl-close:hover { background: var(--line); color: var(--text); }
+.vl-tools { display: flex; gap: 12px; padding: 8px 20px; align-items: center; }
+.vl-tools input { flex: 1; min-width: 0; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 10px 14px; border-radius: 10px; font: inherit; }
+.vl-tools input:focus { border-color: var(--gold); outline: none; }
+.vl-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 20px 10px; align-items: center; }
+.vl-chips button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); font-size: 13px; }
+.vl-chips button:hover { color: var(--text); }
+.vl-chips button.on { border-color: var(--gold); color: var(--gold); background: rgba(var(--glow), .08); }
+.vl-chips [hidden] { display: none; }
+.vl-sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+
+.vl-list { list-style: none; margin: 0; padding: 4px 12px 8px; overflow-y: auto; flex: 1; display: grid; align-content: start; gap: 6px; }
+.vl-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); cursor: pointer; }
+.vl-row:hover { border-color: rgba(var(--glow), .5); }
+.vl-row.cur { border-color: var(--gold); background: rgba(var(--glow), .07); }
+.vl-main { flex: 1; min-width: 0; }
+.vl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.vl-top b { font-size: 15px; margin-right: 2px; }
+.vl-sub { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
+.vl-tag { padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.08); color: #cfcfd6; }
+.vl-tag.t-snapshot { background: rgba(120,170,255,.16); color: #9cc0ff; }
+.vl-tag.t-old { background: rgba(255,150,60,.16); color: #ffb067; }
+.vl-tag.t-new { background: rgba(var(--glow), .18); color: var(--gold-hi); }
+.vl-tag.t-ok { background: rgba(63,174,75,.2); color: #7be08a; }
+.vl-tag.t-glory { background: var(--gold); color: var(--ink); }
+.vl-tag.t-cur { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+.vl-btn { padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); color: var(--mute); font-size: 13px; }
+.vl-btn:hover:not(:disabled) { color: var(--text); border-color: var(--mute); }
+.vl-btn.go { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 800; }
+.vl-btn.go:hover:not(:disabled) { background: var(--gold-hi); color: var(--ink); }
+.vl-btn:disabled { opacity: .45; cursor: not-allowed; }
+.vl-msg { padding: 30px 12px; text-align: center; color: var(--mute); }
+.vl-msg.bad { color: var(--bad); }
+.vl-alt { display: inline-flex; gap: 8px; margin-top: 10px; }
+.vl-moreli { text-align: center; }
+.vl-more { padding: 8px 18px; border-radius: 10px; border: 1px solid var(--line); color: var(--mute); }
+.vl-more:hover { color: var(--text); border-color: var(--mute); }
+.vl-foot { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--line); color: var(--mute); font-size: 12px; }
+.vl-foot .ghost { padding: 6px 12px; font-size: 12px; }
+.vl-hint { max-width: 300px; text-align: right; line-height: 1.3; }
+@media (max-width: 700px) { .vl-hint { display: none; } }

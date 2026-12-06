@@ -1,0 +1,18 @@
+
+/* ---- Iris / OptiFine / Modpack (patch-loaders) ---- */
+.vl-tools { flex-wrap: wrap; }
+.vl-tools input { flex: 1 1 180px; }
+#vl-loader { display: flex; flex: 2 1 340px; }
+#vl-loader button { flex: 1 1 0; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+.vl-sub2 { display: flex; align-items: center; gap: 10px; padding: 0 20px 8px; color: var(--mute); font-size: 12px; }
+.vl-sub2 #vl-hint2 { flex: 1; min-width: 0; line-height: 1.35; }
+.vl-sub2 [hidden] { display: none; }
+.vl-pack .vl-pic { width: 40px; height: 40px; border-radius: 10px; flex: none; object-fit: cover; background: var(--panel); }
+.vl-pic0 { display: grid; place-items: center; font-weight: 800; font-size: 18px; color: var(--gold); border: 1px solid var(--line); }
+.vl-del { padding: 6px 10px; color: var(--bad); }
+.vl-del:hover:not(:disabled) { color: var(--bad); border-color: var(--bad); }
+.vl-note { position: fixed; right: 18px; bottom: 18px; z-index: 9999; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: min(460px, 92vw); padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--gold); box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+.vl-note[hidden] { display: none; }
+.vl-note-t { flex: 1 1 100%; font-size: 13px; line-height: 1.35; }
+.vl-note-x { margin-left: auto; color: var(--mute); padding: 4px 8px; }
+.vl-chips[hidden] { display: none; }

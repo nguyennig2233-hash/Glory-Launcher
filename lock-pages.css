@@ -1,0 +1,11 @@
+/* Shop and Cosmetic are locked while they are being finished: black screen, a padlock and one line of text. */
+main { position: relative; }
+#page-shop:not([hidden]), #page-cosm:not([hidden]) {
+  position: absolute; inset: 0; z-index: 20; padding: 0; background: #000;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}/* đã gỡ luật khóa trang (gl-lock) */
+.gl-lock { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: 0 24px; max-width: 460px; }
+.gl-lock-ico { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--gold, #ffbe2e); box-shadow: 0 0 34px var(--glow-soft, rgba(255,190,46,.25)); }
+.gl-lock-ico svg { width: 44px; height: 44px; fill: none; stroke: var(--gold, #ffbe2e); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gl-lock-t { font-size: 20px; font-weight: 700; color: #fff; }
+.gl-lock-s { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.62); }

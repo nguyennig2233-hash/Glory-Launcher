@@ -1,0 +1,21 @@
+/* ===== Thanh điều hướng 3 mục: Game / Account / System + hàng trang con ===== */
+.topnav { gap: 8px; }
+.topnav button { gap: 9px; padding: 19px 20px; }
+.topnav button svg { flex: none; opacity: .75; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.topnav button:hover svg, .topnav button.on svg { opacity: 1;  }
+.topnav button.on svg {  }
+.topnav button.dot::before { content: ""; position: absolute; top: 13px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #ff5d4d; box-shadow: 0 0 0 2px rgba(11,11,13,.96), 0 0 10px rgba(255,93,77,.9); animation: ncPing 1.8s ease-in-out infinite; }
+@keyframes ncPing { 50% { transform: scale(1.35); } }
+
+.subnav { position: relative; z-index: 4; flex: none; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; background: linear-gradient(180deg, rgba(12,12,14,.97), rgba(8,8,10,.97)); border-bottom: 1px solid rgba(255,255,255,.06); overflow-x: auto; scrollbar-width: none; }
+.subnav::-webkit-scrollbar { display: none; }
+.sub-grp { display: flex; align-items: center; gap: 4px; margin: auto; } .sub-grp[hidden] { display: none; }
+.sub-grp:not([hidden]) > button { animation: ncIn .32s cubic-bezier(.2,.8,.2,1) both; }
+.sub-grp > button:nth-child(2) { animation-delay: .04s; } .sub-grp > button:nth-child(3) { animation-delay: .08s; } .sub-grp > button:nth-child(4) { animation-delay: .12s; } .sub-grp > button:nth-child(5) { animation-delay: .16s; }
+@keyframes ncIn { from { opacity: 0; transform: translateY(-6px); } }
+.subnav button { position: relative; display: flex; align-items: center; flex: none; padding: 6px 16px; border-radius: 99px; color: var(--mute); font: 800 12.5px/1.2 var(--mc-font, "Segoe UI", sans-serif); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; transition: color .18s, background .18s, box-shadow .18s, transform .18s; }
+.subnav button:hover { color: var(--text); background: rgba(255,255,255,.07);  }
+.subnav button.on { color: var(--gold-hi); background: rgba(var(--glow), .14); box-shadow: inset 0 0 0 1px rgba(var(--glow), .45);  }
+.subnav .nav-dev { color: #ff7b7b; } .subnav .nav-dev.on { color: #fff; background: rgba(255,80,80,.22); box-shadow: inset 0 0 0 1px rgba(255,100,100,.55), 0 0 16px rgba(255,80,80,.2); }
+.subnav .badge { margin-left: 7px; }
+@media (prefers-reduced-motion: reduce) { .sub-grp:not([hidden]) > button, .topnav button.dot::before { animation: none; } }

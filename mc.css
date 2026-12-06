@@ -1,0 +1,79 @@
+/* ===== Minecraft vibe ===== */
+@font-face { font-family: "McPixel"; src: url("fonts/mc.woff2") format("woff2"); font-display: swap; }   /* tuỳ chọn: thả mc.woff2 vào renderer/fonts để dùng font pixel thật */
+:root { --mc-shadow: #26140a; --mc-hi: rgba(255,255,255,.34); --mc-lo: rgba(0,0,0,.4); --mc-font: "McPixel", "Consolas", "Lucida Console", "Courier New", monospace; }
+
+/* Nền: gạch đất rất mờ như màn hình Options của game */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--tex-dirt) 0 0 / 64px 64px; image-rendering: pixelated; opacity: .075; }
+img, canvas { image-rendering: auto; }
+.mc-item, .mc-orb, .mc-torch img, .tb-brand img, #head, .acc-list img, .fr-av img, .st-lb li img, .hub-head canvas, .cape-card canvas, .mcard img { image-rendering: pixelated; }
+
+/* Chữ kiểu Minecraft: bóng đổ cứng, không mờ */
+h2, .topnav button, .lp-title, .wordmark + .sub, .tb-brand b, h4.mute, .st-tile b, .hub-head h3 { font-family: var(--mc-font); letter-spacing: .04em; }
+h2, .hub-head h3, .st-tile b, .lp-title, .topnav button.on { text-shadow: 2px 2px 0 var(--mc-shadow); }
+.topnav button { font-weight: 800; font-size: 13.5px; text-transform: uppercase; }
+section > h2::before, .pg-head h2::before { content: ""; display: inline-block; width: 24px; height: 24px; margin-right: 10px; vertical-align: -4px; background: var(--tex-block-icon) center / 24px 24px; image-rendering: pixelated; box-shadow: 0 0 0 2px #000, 3px 3px 0 2px rgba(0,0,0,.5); }
+
+/* Dải đá dưới thanh trên */
+.mc-strip { position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--tex-stone) 0 0 / 24px 24px; image-rendering: pixelated; box-shadow: 0 2px 0 rgba(0,0,0,.6); pointer-events: none; }
+.topnav button.on { background: rgba(255,255,255,.07); box-shadow: inset 2px 2px 0 var(--mc-hi), inset -2px -2px 0 var(--mc-lo); }
+.topnav button.on::after { display: none; }
+
+/* Nút / ô nhập vuông vức kiểu GUI */
+.solid, .ghost, .play, .seg, .seg button, .pill, input[type=text], select, textarea, .chip, .tag { border-radius: 2px !important; }
+.solid, .play { box-shadow: inset 3px 3px 0 var(--mc-hi), inset -3px -3px 0 var(--mc-lo), 0 0 0 2px #000 !important; text-shadow: 2px 2px 0 rgba(0,0,0,.35); font-family: var(--mc-font); letter-spacing: .05em; }
+.solid:hover:not(:disabled), .play:hover:not(:disabled) { filter: brightness(1.12); transform: none; }
+.solid:active:not(:disabled), .play:active:not(:disabled) { box-shadow: inset 3px 3px 0 var(--mc-lo), inset -3px -3px 0 var(--mc-hi), 0 0 0 2px #000 !important; transform: translateY(1px); }
+.ghost { border: 0 !important; background: #3d3d3f; color: #e0e0e0; box-shadow: inset 2px 2px 0 rgba(255,255,255,.22), inset -2px -2px 0 rgba(0,0,0,.45), 0 0 0 2px #000; }
+.ghost:hover:not(:disabled) { background: #55558a; color: #fff; }
+input[type=text], textarea, select { background: #0c0c0e !important; border: 0 !important; box-shadow: inset 2px 2px 0 rgba(0,0,0,.7), inset -2px -2px 0 rgba(255,255,255,.14), 0 0 0 2px #5b5b5f; }
+input[type=text]:focus, textarea:focus { box-shadow: inset 2px 2px 0 rgba(0,0,0,.7), 0 0 0 2px #fff; }
+.seg { border: 0; box-shadow: 0 0 0 2px #000; }
+.seg button.on { box-shadow: inset 2px 2px 0 var(--mc-hi), inset -2px -2px 0 var(--mc-lo); }
+
+/* Thẻ: viền đen + vát cạnh */
+.card, .st-tile, .cape-card, .hub-stage, .ms-flow, .pg { border-radius: 3px !important; border: 0 !important; box-shadow: 0 0 0 2px #000, inset 2px 2px 0 rgba(255,255,255,.1), inset -2px -2px 0 rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.4) !important; }
+.card:hover, .st-tile:hover, .cape-card:hover { box-shadow: 0 0 0 2px var(--gold), inset 2px 2px 0 rgba(255,255,255,.14), inset -2px -2px 0 rgba(0,0,0,.35), 0 12px 30px rgba(0,0,0,.45) !important; }
+.cape-card.on { box-shadow: 0 0 0 2px var(--gold); }
+.acc-list li, .fr-row, .st-lb li { border-radius: 2px !important; }
+
+/* Thanh tiến trình = thanh XP */
+.pg-bar { height: 12px; border-radius: 0 !important; background: #1b1b1b; box-shadow: inset 2px 2px 0 rgba(0,0,0,.8), 0 0 0 2px #000; }
+.pg-bar i { border-radius: 0 !important; background: linear-gradient(180deg, #d4ff3a 0, #8fe024 45%, #5fae1a 100%); box-shadow: 0 0 10px rgba(143,224,36,.7); position: relative; }
+.pg-bar i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0,0,0,.22) 6px 8px); }
+
+/* Trái tim ở thẻ chơi */
+.mc-hearts { height: 18px; margin: -2px 0 8px; background: var(--spr-heart) 0 0 / 18px 16px repeat-x; width: 180px; image-rendering: pixelated; animation: none; }
+@keyframes mcBeat { 0%, 100% { filter: none; } 8% { filter: brightness(1.5) saturate(1.3); } 16% { filter: none; } }
+
+/* Lớp trời + vật phẩm trang chủ */
+#page-play { position: relative; }
+.mc-sky { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.mc-cloud { position: absolute; left: -20%; background: var(--spr-cloud) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; animation: mcCloud linear infinite; }
+@keyframes mcCloud { to { transform: translateX(140vw); } }
+.mc-item { position: absolute; width: auto; height: auto; opacity: .9; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.45)); animation: mcBob 3.4s ease-in-out infinite; }
+@keyframes mcBob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12px) rotate(6deg); } }
+.mc-orb { position: absolute; bottom: -24px; width: 22px; opacity: 0; animation: mcOrb linear infinite; filter: drop-shadow(0 0 6px rgba(143,224,36,.8)); }
+@keyframes mcOrb { 0% { transform: translate(0, 0) scale(.7); opacity: 0; } 12% { opacity: .85; } 50% { transform: translate(18px, -45vh) scale(1); } 100% { transform: translate(-12px, -95vh) scale(.8); opacity: 0; } }
+.mc-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; z-index: 0; pointer-events: none; background: var(--tex-grass-side) 0 0 / 40px 40px repeat-x; image-rendering: pixelated; opacity: .5; -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent); mask-image: linear-gradient(180deg, #000 50%, transparent); }
+.mc-torch { position: absolute; bottom: 38px; width: 20px; }
+.mc-torch.l { left: 10px; } .mc-torch.r { right: 10px; }
+.mc-torch img { position: relative; display: block; width: 20px; }
+.mc-glow { position: absolute; left: 50%; top: 4px; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,170,40,.32), transparent); animation: mcFlicker 1.3s steps(1) infinite; }
+@keyframes mcFlicker { 0%, 100% { opacity: 1; transform: scale(1); } 20% { opacity: .75; transform: scale(.94); } 45% { opacity: .95; transform: scale(1.04); } 70% { opacity: .8; transform: scale(.97); } }
+.scene > :not(.mc-sky):not(.mc-ground):not(.fx):not(.bg-layer) { position: relative; z-index: 1; }
+
+/* Splash text vàng nghiêng */
+.hero-in .title { position: relative; display: inline-block; }
+.mc-splash { position: absolute; left: 100%; top: 4px; margin-left: -14px; z-index: 3; max-width: 190px; transform: rotate(-14deg); transform-origin: left center; color: #ffff55; font: 800 15px/1.1 var(--mc-font); white-space: nowrap; text-shadow: 2px 2px 0 #3f3f15; cursor: pointer; pointer-events: auto; animation: mcSplash .9s ease-in-out infinite alternate; }
+@keyframes mcSplash { from { transform: rotate(-14deg) scale(1); } to { transform: rotate(-14deg) scale(1.12); } }
+
+/* Thanh cuộn kiểu khối */
+::-webkit-scrollbar { width: 12px; height: 12px; } ::-webkit-scrollbar-track { background: #111; box-shadow: inset 2px 2px 0 #000; }
+::-webkit-scrollbar-thumb { background: #7d7d7d; box-shadow: inset 2px 2px 0 #c6c6c6, inset -2px -2px 0 #3d3d3d; }
+::selection { background: #ffff55; color: #3f3f15; }
+
+@media (max-width: 900px) { .mc-splash { display: none; } .mc-torch { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mc-cloud, .mc-item, .mc-orb, .mc-glow, .mc-splash, .mc-hearts { animation: none !important; } .mc-orb { display: none; } }
+
+/* Dải trên cùng: một thanh vàng mỏng thay cho dải đá */
+.mc-strip { bottom: -2px; height: 2px; background: var(--gold); image-rendering: auto; box-shadow: none; }

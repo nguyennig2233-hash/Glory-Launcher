@@ -1,0 +1,36 @@
+(() => {
+  I18N.extend('vi', {
+    'zl.manage': 'Kết bạn & lời mời', 'zl.search': 'Tìm kiếm', 'zl.addfriend': 'Thêm bạn / lời mời', 'zl.all': 'Tất cả', 'zl.unread': 'Chưa đọc', 'zl.classify': 'Phân loại',
+    'zl.pending': 'Lời mời kết bạn ({n})', 'zl.nomatch': 'Không có hội thoại nào phù hợp.', 'zl.nofriends': 'Bạn chưa có bạn bè. Bấm + để thêm.',
+    'zl.yday': 'Hôm qua', 'zl.you': 'Bạn: ', 'zl.recalled': 'Tin nhắn đã thu hồi', 'zl.recalled.full': 'Tin nhắn đã được thu hồi', 'zl.k.img': 'Hình ảnh', 'zl.k.file': 'File',
+    'zl.pin.c': 'Ghim hội thoại', 'zl.unpin.c': 'Bỏ ghim hội thoại', 'zl.label.none': 'Bỏ phân loại', 'zl.labels.manage': 'Quản lý thẻ phân loại', 'zl.label.add': 'Thêm nhãn', 'zl.save.btn': 'Lưu', 'zl.cancel': 'Hủy',
+    'zl.markunread': 'Đánh dấu chưa đọc', 'zl.markread': 'Đánh dấu đã đọc', 'zl.mute': 'Tắt thông báo', 'zl.unmute': 'Bật thông báo', 'zl.hide': 'Ẩn trò chuyện', 'zl.deleteconv': 'Xóa hội thoại',
+    'zl.deleteq': 'Xóa toàn bộ lịch sử trò chuyện này ở phía bạn?', 'zl.removeq': 'Hủy kết bạn với {n}?',
+    'zl.welcome': 'Chào mừng đến Glory Chat', 'zl.welcome.p': 'Chọn một người bạn ở danh sách bên trái để bắt đầu nhắn tin. Gửi ảnh, file tới 100 MB, ghim và chuyển tiếp tin nhắn.',
+    'zl.searchchat': 'Tìm tin nhắn', 'zl.info': 'Thông tin hội thoại', 'zl.emoji': 'Emoji & ký tự đặc biệt', 'zl.sendimg': 'Gửi hình ảnh', 'zl.sendfile': 'Đính kèm file (tối đa 100 MB)', 'zl.send': 'Gửi', 'zl.type': 'Nhập tin nhắn… (Enter để gửi, Shift+Enter xuống dòng)',
+    'zl.drop': 'Thả ảnh / file vào đây để gửi', 'zl.hello': 'Hãy gửi lời chào tới {n}!', 'zl.sending': 'Đang gửi…', 'zl.failed': 'Gửi lỗi', 'zl.forwarded': 'Đã chuyển tiếp', 'zl.unreact': 'Bấm để gỡ cảm xúc',
+    'zl.react': 'Thả cảm xúc', 'zl.forward': 'Chuyển tiếp', 'zl.more': 'Thêm', 'zl.copy': 'Sao chép', 'zl.save': 'Lưu về máy', 'zl.saved': 'Đã lưu file.', 'zl.pin': 'Ghim tin nhắn', 'zl.unpin': 'Bỏ ghim tin nhắn', 'zl.recall': 'Thu hồi', 'zl.delme': 'Xóa chỉ ở phía tôi',
+    'zl.pinned': 'Tin nhắn đã ghim', 'zl.pinok': 'Đã ghim tin nhắn.', 'zl.unpinok': 'Đã bỏ ghim.', 'zl.forward.go': 'Chuyển tiếp ({n})', 'zl.forward.max': 'Chỉ chọn được tối đa 5 người.', 'zl.forward.ok': 'Đã chuyển tiếp cho {n} người.',
+    'zl.imgfail': 'Không tải được ảnh.', 'zl.toobig': '"{n}" lớn hơn 100 MB nên không gửi được.', 'zl.max10': 'Mỗi lần gửi tối đa 10 tệp.', 'zl.toolong': 'Tin nhắn dài quá {n} ký tự.',
+    'zl.grab.h1': 'Á á á!', 'zl.grab.h2': 'Thả tôi ra!', 'zl.grab.h3': 'Cổ áo, cổ áo!', 'zl.grab.h4': 'Chóng mặt quá…', 'zl.grab.land': 'Ối…', 'zl.grab.dz': 'Quay… quay…', 'zl.grab.fall': 'Aaaa!',
+    'zl.profile': 'Trang cá nhân', 'zl.images': 'Ảnh', 'zl.files': 'File', 'zl.links': 'Liên kết', 'zl.privacy': 'Thiết lập hội thoại', 'zl.noimg': 'Chưa có ảnh nào.', 'zl.nofile': 'Chưa có file nào.', 'zl.nolink': 'Chưa có liên kết nào.', 'zl.more.all': 'Xem thêm', 'zl.less': 'Thu gọn',
+    'soc.err.file_too_big': 'File lớn hơn 100 MB.', 'soc.err.storage_full': 'Kho lưu file của máy chủ đã đầy.', 'soc.err.bad_file': 'File không hợp lệ.', 'soc.err.pin_limit': 'Mỗi hội thoại chỉ ghim được 5 tin.', 'soc.err.file_gone': 'File đã hết hạn lưu trên máy chủ (30 ngày).', 'soc.err.no_file': 'File không còn tồn tại.', 'soc.err.no_target': 'Chưa chọn người nhận.', 'soc.err.no_msg': 'Tin nhắn không còn.', 'soc.err.bad_label': 'Nhãn không hợp lệ.', 'soc.err.bad_emoji': 'Emoji không hợp lệ.', 'soc.err.recalled': 'Tin nhắn đã bị thu hồi.',
+  });
+  I18N.extend('en', {
+    'zl.manage': 'Friends & requests', 'zl.search': 'Search', 'zl.addfriend': 'Add friend / requests', 'zl.all': 'All', 'zl.unread': 'Unread', 'zl.classify': 'Label',
+    'zl.pending': 'Friend requests ({n})', 'zl.nomatch': 'No matching conversations.', 'zl.nofriends': 'No friends yet. Click + to add.',
+    'zl.yday': 'Yesterday', 'zl.you': 'You: ', 'zl.recalled': 'Message recalled', 'zl.recalled.full': 'This message was recalled', 'zl.k.img': 'Image', 'zl.k.file': 'File',
+    'zl.pin.c': 'Pin conversation', 'zl.unpin.c': 'Unpin conversation', 'zl.label.none': 'Remove label', 'zl.labels.manage': 'Manage labels', 'zl.label.add': 'Add label', 'zl.save.btn': 'Save', 'zl.cancel': 'Cancel',
+    'zl.markunread': 'Mark as unread', 'zl.markread': 'Mark as read', 'zl.mute': 'Mute', 'zl.unmute': 'Unmute', 'zl.hide': 'Hide chat', 'zl.deleteconv': 'Delete conversation',
+    'zl.deleteq': 'Delete this whole chat history on your side?', 'zl.removeq': 'Remove {n} from friends?',
+    'zl.welcome': 'Welcome to Glory Chat', 'zl.welcome.p': 'Pick a friend on the left to start chatting. Send images and files up to 100 MB, pin and forward messages.',
+    'zl.searchchat': 'Search messages', 'zl.info': 'Conversation info', 'zl.emoji': 'Emoji & special characters', 'zl.sendimg': 'Send image', 'zl.sendfile': 'Attach file (max 100 MB)', 'zl.send': 'Send', 'zl.type': 'Type a message… (Enter to send, Shift+Enter for new line)',
+    'zl.drop': 'Drop images / files here to send', 'zl.hello': 'Say hi to {n}!', 'zl.sending': 'Sending…', 'zl.failed': 'Failed', 'zl.forwarded': 'Forwarded', 'zl.unreact': 'Click to remove reaction',
+    'zl.react': 'React', 'zl.forward': 'Forward', 'zl.more': 'More', 'zl.copy': 'Copy', 'zl.save': 'Save to computer', 'zl.saved': 'File saved.', 'zl.pin': 'Pin message', 'zl.unpin': 'Unpin message', 'zl.recall': 'Recall', 'zl.delme': 'Delete for me only',
+    'zl.pinned': 'Pinned messages', 'zl.pinok': 'Message pinned.', 'zl.unpinok': 'Unpinned.', 'zl.forward.go': 'Forward ({n})', 'zl.forward.max': 'You can pick up to 5 people.', 'zl.forward.ok': 'Forwarded to {n} people.',
+    'zl.imgfail': 'Could not load the image.', 'zl.toobig': '"{n}" is over 100 MB and cannot be sent.', 'zl.max10': 'Up to 10 files at a time.', 'zl.toolong': 'Message is over {n} characters.',
+    'zl.grab.h1': 'Aaah!', 'zl.grab.h2': 'Put me down!', 'zl.grab.h3': 'My collar!', 'zl.grab.h4': 'So dizzy…', 'zl.grab.land': 'Ouch…', 'zl.grab.dz': 'Round and round…', 'zl.grab.fall': 'Waaah!',
+    'zl.profile': 'Profile', 'zl.images': 'Images', 'zl.files': 'Files', 'zl.links': 'Links', 'zl.privacy': 'Conversation settings', 'zl.noimg': 'No images yet.', 'zl.nofile': 'No files yet.', 'zl.nolink': 'No links yet.', 'zl.more.all': 'Show more', 'zl.less': 'Show less',
+    'soc.err.file_too_big': 'File is larger than 100 MB.', 'soc.err.storage_full': 'Server file storage is full.', 'soc.err.bad_file': 'Invalid file.', 'soc.err.pin_limit': 'You can pin up to 5 messages per chat.', 'soc.err.file_gone': 'File expired on the server (30 days).', 'soc.err.no_file': 'File no longer exists.', 'soc.err.no_target': 'No recipient selected.', 'soc.err.no_msg': 'Message no longer exists.', 'soc.err.bad_label': 'Invalid label.', 'soc.err.bad_emoji': 'Invalid emoji.', 'soc.err.recalled': 'Message was recalled.',
+  });
+})();
