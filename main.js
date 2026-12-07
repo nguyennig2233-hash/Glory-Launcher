@@ -1214,7 +1214,7 @@ const modCtx = () => {
   const s = load().settings, ver = ALLOWED.includes(s.version) ? s.version : DEFAULT_VERSION, loader = LOADERS.includes(s.loader) ? s.loader : 'fabric';
   return { ver, loader, key: instKey(ver, loader) };
 };
-require('./modcfg.js')({ ipcMain, dialog, getWin: () => win, gameDir: () => instanceDir(modCtx().key) });   // chỉnh setting mod + nền động trong launcher
+try { require('./modcfg.js')({ ipcMain, dialog, getWin: () => win, gameDir: () => instanceDir(modCtx().key) }); } catch (e) { console.error('modcfg:', e.message); }   // chỉnh setting mod + nền động trong launcher
 const hub = ModHub({
   current: modCtx,
   modsDir: () => path.join(instanceDir(modCtx().key), 'mods'),
