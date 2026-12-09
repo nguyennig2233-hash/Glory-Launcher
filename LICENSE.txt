@@ -1,0 +1,32 @@
+GLORY PVP CLIENT - PROPRIETARY LICENSE
+
+Copyright (c) 2026 Devan De Glory. All rights reserved.
+
+"Glory PvP Client", the Glory name, logo, launcher, server, website and all
+original source code, designs, textures, sounds and text in this project
+(together, the "Software") are owned by Devan De Glory.
+
+You may:
+  - install and use the Software for your own personal, non-commercial use;
+  - use a Premium key on the account it was issued for.
+
+You may NOT, without written permission from the owner:
+  - copy, modify, decompile, reverse engineer or create derivative works of
+    the Software, except where the law gives you that right;
+  - redistribute, re-upload, sell, rent, sublicense or rebrand the Software;
+  - sell, trade or share Premium keys or accounts;
+  - bypass or remove Premium checks, licensing, updates or security measures;
+  - abuse the online services (spam, exploits, harassment, illegal content).
+
+Third-party components are licensed by their own authors under their own
+licenses. See THIRD_PARTY_NOTICES.txt. Nothing in this license changes them.
+
+Minecraft is a trademark of Mojang AB / Microsoft. The Software is not an
+official Minecraft product and is not approved by or associated with Mojang
+or Microsoft.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE FULLEST
+EXTENT ALLOWED BY LAW, THE OWNER IS NOT LIABLE FOR ANY DAMAGE ARISING FROM ITS
+USE.
+
+Contact: Glory PvP Client Discord (support channel).
